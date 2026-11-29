@@ -82,7 +82,6 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-behavior: smooth;
       overflow-x: clip;
       max-width: 100%;
     }
@@ -254,7 +253,6 @@
     section {
       padding: 5.5rem 0;
       border-bottom: 1px solid rgba(230, 218, 203, 0.65);
-      scroll-margin-top: 68px;
     }
     section:last-of-type { border-bottom: none; }
 
@@ -862,7 +860,7 @@
         letter-spacing: 0.02em;
         padding: 0.3rem 0.1rem;
       }
-      section { padding: 4rem 0; scroll-margin-top: 96px; }
+      section { padding: 4rem 0; }
       .signature-layout, .signature-layout.is-reversed, .store-showcase, .info-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -1150,13 +1148,82 @@
     });
   </script>
 
-  <!-- 導覽列滾動監聽、阻尼緩衝滑動底線與頂部微陰影控制 -->
+  <!-- 導覽列滾動監聽、四次方緩入緩出絲滑捲動（0.65s~0.9s ＋ 16px 精準停靠）與阻尼底線控制 -->
   <script>
-    (function initNavScrollSpy() {
+    (function initNavAndSmoothScroll() {
       const header = document.getElementById('site-header');
       const nav = document.getElementById('main-nav');
       const indicator = document.getElementById('nav-indicator');
       const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
+      let activeScrollAnimId = null;
+
+      // 四次方緩入緩出曲線（easeInOutQuart）：起步輕柔、中段平穩、尾段細膩煞車
+      function easeInOutQuart(t) {
+        return t < 0.5
+          ? 8 * t * t * t * t
+          : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
+      // 動態計算精準目標 Y 座標（貼合導覽列底緣 ＋ 16px 黃金呼吸留白，不受手機網址列收合影響）
+      function getExactTargetY(targetEl) {
+        if (!targetEl) return 0;
+        const anchorEl = targetEl.querySelector('.section-eyebrow') || targetEl;
+        const headerHeight = header.getBoundingClientRect().height;
+        const elementTop = anchorEl.getBoundingClientRect().top + window.scrollY;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        return Math.min(Math.max(0, elementTop - headerHeight - 16), maxScroll);
+      }
+
+      // 絲滑動態阻尼捲動引擎（650ms ~ 900ms 隨距離自動微調）
+      function smoothScrollToTarget(targetEl) {
+        if (activeScrollAnimId) {
+          cancelAnimationFrame(activeScrollAnimId);
+          activeScrollAnimId = null;
+        }
+
+        const startY = window.scrollY;
+        const initialDestY = targetEl ? getExactTargetY(targetEl) : 0;
+        const distance = Math.abs(initialDestY - startY);
+        if (distance < 2) return;
+
+        // 依距離動態計算 650ms ~ 900ms 動畫時長
+        const duration = Math.min(900, Math.max(650, 580 + distance * 0.14));
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutQuart(progress);
+
+          // 動態重新計算目標位置，確保手機瀏覽器網址列收合時依然精準對齊
+          const currentDestY = targetEl ? getExactTargetY(targetEl) : 0;
+          const currentY = startY + (currentDestY - startY) * eased;
+
+          window.scrollTo(0, currentY);
+
+          if (progress < 1) {
+            activeScrollAnimId = requestAnimationFrame(step);
+          } else {
+            activeScrollAnimId = null;
+            const finalY = targetEl ? getExactTargetY(targetEl) : 0;
+            if (Math.abs(window.scrollY - finalY) > 1) {
+              window.scrollTo(0, finalY);
+            }
+          }
+        }
+
+        activeScrollAnimId = requestAnimationFrame(step);
+      }
+
+      // 若使用者在動畫中途手動觸碰螢幕或滾動滑輪，立即把控制權還給使用者
+      ['wheel', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, () => {
+          if (activeScrollAnimId) {
+            cancelAnimationFrame(activeScrollAnimId);
+            activeScrollAnimId = null;
+          }
+        }, { passive: true });
+      });
 
       function moveIndicator(activeLink) {
         if (!activeLink || activeLink.style.display === 'none') {
@@ -1180,7 +1247,7 @@
           header.classList.remove('scrolled');
         }
 
-        const headerOffset = header.offsetHeight + 80;
+        const headerOffset = header.getBoundingClientRect().height + 36;
         const visibleLinks = navLinks.filter(link => link.offsetParent !== null);
 
         const firstTarget = visibleLinks[0] ? document.querySelector(visibleLinks[0].getAttribute('href')) : null;
@@ -1197,7 +1264,9 @@
           for (const link of visibleLinks) {
             const target = document.querySelector(link.getAttribute('href'));
             if (target && target.style.display !== 'none') {
-              if (scrollY + headerOffset >= target.offsetTop) {
+              const anchorEl = target.querySelector('.section-eyebrow') || target;
+              const anchorTop = anchorEl.getBoundingClientRect().top + scrollY;
+              if (scrollY + headerOffset >= anchorTop) {
                 currentLink = link;
               }
             }
@@ -1213,11 +1282,28 @@
         }
       }
 
-      navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          navLinks.forEach(l => l.classList.remove('active'));
-          link.classList.add('active');
-          moveIndicator(link);
+      // 接管全站所有內部錨點（導覽列、往下品味、Logo、回到頂部）
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          e.preventDefault();
+
+          if (href === '#') {
+            smoothScrollToTarget(null);
+            navLinks.forEach(l => l.classList.remove('active'));
+            indicator.style.opacity = '0';
+            return;
+          }
+
+          const targetEl = document.querySelector(href);
+          if (targetEl && targetEl.style.display !== 'none') {
+            if (navLinks.includes(this)) {
+              navLinks.forEach(l => l.classList.remove('active'));
+              this.classList.add('active');
+              moveIndicator(this);
+            }
+            smoothScrollToTarget(targetEl);
+          }
         });
       });
 
@@ -1431,7 +1517,7 @@
           document.getElementById('nav-seasonal').style.display = 'inline-block';
         }
 
-        // 4. 常見訂購問答 FAQ（手風琴折疊區塊 + 自動生成 FAQPage 結構化資料）
+        // 4. 常見訂購問答 FAQ（智慧展開：僅 1 題時預設展開，2 題以上預設全部收合）
         const faqActive = data.faq_meta ? (data.faq_meta.active !== false) : true;
         if (data.faq_meta && data.faq_meta.title) {
           document.getElementById('cms-faq-title').textContent = data.faq_meta.title;
@@ -1441,8 +1527,9 @@
 
         if (faqActive && visibleFaqs.length > 0) {
           const faqListEl = document.getElementById('cms-faq-list');
+          const shouldOpenFirst = visibleFaqs.length === 1;
           faqListEl.innerHTML = visibleFaqs.map((item, idx) => `
-            <details class="faq-item"${idx === 0 ? ' open' : ''}>
+            <details class="faq-item"${shouldOpenFirst && idx === 0 ? ' open' : ''}>
               <summary>
                 <span>${item.question}</span>
                 <span class="faq-icon">+</span>
