@@ -92,6 +92,9 @@
     "address": "高雄市三民區寶中里建興路195號",
     "line_label": "加入官方 LINE 線上預訂"
   },
+  "press_meta": {
+    "title": "品牌動態與媒體報導"
+  },
   "press_items": [
     {
       "visible": true,
