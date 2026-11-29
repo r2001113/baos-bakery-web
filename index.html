@@ -747,7 +747,7 @@
       white-space: pre-wrap;
     }
 
-   /* 門市聯絡與動態報導（左右等寬雙欄 ＋ 標籤固定對齊 ＋ 單行俐落不折行） */
+    /* 門市聯絡與動態報導（左右等寬雙欄 ＋ 標籤固定對齊 ＋ 單行俐落不折行） */
     .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -919,9 +919,10 @@
       .store-showcase { padding-top: 2.25rem; }
       .faq-header { text-align: left; }
 
+      /* 方案 B：預設 2 格（撥打電話｜地圖導航），後台填入 LINE 網址自動切換為 3 格 */
       .mobile-bottom-bar {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         position: fixed;
         bottom: 0;
         left: 0;
@@ -933,16 +934,16 @@
         z-index: 100;
       }
       .mobile-bottom-bar.has-line {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
       .mobile-bottom-bar a {
         text-align: center;
         padding: 0.85rem 0.25rem;
         text-decoration: none;
         color: var(--primary);
-        font-size: 0.86rem;
+        font-size: 0.88rem;
         font-weight: 500;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
         border-right: 1px solid var(--border);
       }
       .mobile-bottom-bar a:last-child { border-right: none; }
@@ -1010,8 +1011,8 @@
           <p>以熟糯米粉、牛奶與天然奶油細火蒸煮，在綿密與清酥之間找到剛好的平衡。</p>
           <blockquote class="story-quote">
             有位客人吃完笑著說：<br>
-            帶回家給太太，我們就不用再忙著掃滿地餅屑。<br>
-            這是嘴裡的幸福，也是心裡的疼惜。<br>
+            「帶回家給太太，我們就不用再忙著掃滿地餅屑。<br>
+            這是嘴裡的幸福，也是心裡的疼惜。」<br>
             那一句話，讓這個餅有了靈魂。
           </blockquote>
           <p class="signature-closing">希望你也能把這份溫柔，送給心裡重要的人。</p>
@@ -1122,11 +1123,11 @@
 
   <a href="#" class="back-to-top" aria-label="回到頂部">&uarr;</a>
 
+  <!-- 手機版專屬底部單手快捷列：預設 2 格，後台填入 LINE 連結自動長出第 3 格 -->
   <div class="mobile-bottom-bar" id="mobile-bottom-bar">
     <a href="tel:073903876" id="mobile-phone-link">撥打電話</a>
     <a href="https://maps.app.goo.gl/brA2iWapRoTcWSqUA" target="_blank" rel="noopener">地圖導航</a>
     <a href="#" target="_blank" rel="noopener" id="mobile-line-link" style="display: none;">LINE 訂購</a>
-    <a href="https://www.facebook.com/baosbakery3903876/">FB 粉專</a>
   </div>
 
   <footer>
@@ -1585,7 +1586,6 @@
               return `<li><strong>${labelText}</strong><span>${contentHtml}</span></li>`;
             }).join('');
           } else if (data.press_items.length > 0) {
-            // 若後台有建立項目但全數關閉或未填寫完整，則隱藏該欄避免空窗
             document.getElementById('cms-press-block').style.display = 'none';
             document.querySelector('#contact .info-grid').style.gridTemplateColumns = '1fr';
           }
