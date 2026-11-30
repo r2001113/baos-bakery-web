@@ -1282,10 +1282,12 @@
         }
       }
 
-      // 接管全站所有內部錨點（導覽列、往下品味、Logo、回到頂部）
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      // 接管全站所有內部錨點（即時檢查當下 href，確保後台填入 LINE 外部網址後 100% 放行跳轉）
+      document.querySelectorAll('a').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
           const href = this.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+
           e.preventDefault();
 
           if (href === '#') {
@@ -1629,7 +1631,14 @@
           }
 
           if (data.store.line_url && data.store.line_url.trim() !== '') {
-            const lineUrl = data.store.line_url.trim();
+            let lineUrl = data.store.line_url.trim();
+            // 若後台僅輸入 @ID 或未編碼的 @ 符號，自動轉換為標準手機直達喚醒網址
+            if (lineUrl.startsWith('@')) {
+              lineUrl = 'https://line.me/R/ti/p/' + encodeURIComponent(lineUrl);
+            } else if (/^https?:\/\/line\.me\/R\/ti\/p\/@/i.test(lineUrl)) {
+              lineUrl = lineUrl.replace(/\/@([^/?#]+)/, (_, id) => '/%40' + id);
+            }
+
             const lineLink = document.getElementById('cms-line-link');
             lineLink.href = lineUrl;
             if (data.store.line_label && data.store.line_label.trim() !== '') {
