@@ -31,7 +31,7 @@
       "category": "招牌商品",
       "name": "疼某餅",
       "tag": "人氣招牌、最代表性產品",
-      "price": "歡迎來電預定",
+      "price": "歡迎來電預訂",
       "description": "以熟糯米粉、牛奶與天然奶油細火蒸煮\n做出軟糯細緻卻不黏牙、清酥卻不易掉屑的口感。",
       "images": [
         "/images/tengmou-cake-01.jpg",
@@ -40,10 +40,16 @@
       ]
     },
     {
-      "visible": false,
+      "visible": true,
       "category": "伴手禮盒",
       "name": "黑香蕉燒餅",
-      "tag": "特色招牌"
+      "tag": "特色招牌",
+      "price": "歡迎來電預訂",
+      "description": "當黑香蕉遇上燒餅，打破傳統的驚豔美味，\n師傅特別把香蕉熟成到最香的黑香蕉狀態，\n混合糯米粉與牛奶，烤出一口就上癮的層次香氣～\n這就是能奪「高雄餅比登金賞獎」第一名的『黑香蕉燒餅』\n",
+      "images": [
+        "/images/banana-shaobing-01.jpg",
+        "/images/banana-shaobing-02.jpg"
+      ]
     },
     {
       "visible": true,
