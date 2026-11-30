@@ -46,7 +46,7 @@
       "tag": "特色招牌"
     },
     {
-      "visible": false,
+      "visible": true,
       "category": "節慶限定",
       "name": "歐式烤年糕",
       "tag": "節慶限定",
