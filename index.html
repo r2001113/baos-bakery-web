@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <title>綠州堡烘焙｜疼某餅・大真烤壽桃・1999創立高雄老字號・台灣百大伴手禮</title>
 
@@ -124,6 +124,7 @@
       z-index: 100;
       background: rgba(250, 246, 240, 0.94);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       transition: box-shadow 0.35s ease, border-color 0.35s ease;
     }
     header.scrolled {
@@ -840,7 +841,32 @@
       border-top: 1px solid rgba(230, 218, 203, 0.65);
     }
 
-    /* 平板與手機響應式調整 */
+    /* 平板直向與中等寬度視窗微調（769px ~ 1024px） */
+    @media (max-width: 1024px) and (min-width: 769px) {
+      header {
+        padding: 0.85rem 4%;
+      }
+      nav {
+        gap: 1.1rem;
+      }
+      nav a {
+        font-size: 0.86rem;
+      }
+      section {
+        padding: 4.5rem 0;
+      }
+      .signature-layout, .signature-layout.is-reversed {
+        gap: 2.25rem;
+      }
+      .signature-img {
+        aspect-ratio: 4 / 3;
+      }
+      .signature-content h2 {
+        font-size: 1.85rem;
+      }
+    }
+
+    /* 平板直向（768px 以下）與手機響應式調整（方案 A：圖文同屏 16:10 黃金比例） */
     @media (max-width: 768px) {
       header {
         flex-direction: column;
@@ -856,18 +882,27 @@
         padding-bottom: 0.25rem;
       }
       nav a {
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         letter-spacing: 0.02em;
-        padding: 0.3rem 0.1rem;
+        padding: 0.3rem 0.15rem;
       }
-      section { padding: 4rem 0; }
+      section { padding: 3.75rem 0; }
       .signature-layout, .signature-layout.is-reversed, .store-showcase, .info-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 1.25rem;
       }
       .signature-layout.is-reversed .signature-media { order: 1; }
       .signature-layout.is-reversed .signature-content { order: 2; }
-      .signature-img { aspect-ratio: 4 / 3; }
+      /* 方案 A：行動版主圖採 16:10 修長比例，點擊導覽列時上半部秀美食照、下半部同時露出標題與副標 */
+      .signature-img, .shoutao-featured-img {
+        aspect-ratio: 16 / 10;
+      }
+      .signature-content h2 {
+        font-size: 1.8rem;
+      }
+      .signature-lead {
+        margin-bottom: 1.1rem;
+      }
 
       .seasonal-list {
         gap: 2.75rem;
@@ -910,14 +945,14 @@
       .hero-logo { width: 108px; height: 108px; }
       .hero-meta { font-size: 0.78rem; letter-spacing: 0.12em; }
       .hero-motto { font-size: 0.98rem; margin-bottom: 2.25rem; }
-      .signature-content h2 { font-size: 1.75rem; }
+      .signature-content h2 { font-size: 1.7rem; }
       .seasonal-header { margin-bottom: 2rem; }
       .about-wrap { margin-bottom: 2.5rem; }
       .about-header h2 { font-size: 1.5rem; }
       .store-showcase { padding-top: 2.25rem; }
       .faq-header { text-align: left; }
 
-      /* 方案 B：預設 2 格（撥打電話｜地圖導航），後台填入 LINE 網址自動切換為 3 格 */
+      /* 方案 B：預設 2 格（撥打電話｜地圖導航），後台填入 LINE 網址自動切換為 3 格，支援 iOS 安全區 */
       .mobile-bottom-bar {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -925,8 +960,10 @@
         bottom: 0;
         left: 0;
         right: 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
         background: rgba(250, 246, 240, 0.97);
         backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         border-top: 1px solid var(--border);
         box-shadow: 0 -4px 16px rgba(74, 46, 27, 0.06);
         z-index: 100;
@@ -947,12 +984,12 @@
       .mobile-bottom-bar a:last-child { border-right: none; }
       .mobile-bottom-bar a:active { background: var(--surface-alt); }
       .back-to-top {
-        bottom: 4.2rem;
+        bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px));
         right: 1rem;
         width: 36px;
         height: 36px;
       }
-      footer { padding-bottom: 5rem; }
+      footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
     }
   </style>
 </head>
@@ -1148,7 +1185,7 @@
     });
   </script>
 
-  <!-- 導覽列滾動監聽、四次方緩入緩出絲滑捲動（0.65s~0.9s ＋ 16px 精準停靠）與阻尼底線控制 -->
+  <!-- 導覽列滾動監聽、四次方緩入緩出絲滑捲動（0.65s~0.9s ＋ 方案A行動版圖文同屏精準停靠） -->
   <script>
     (function initNavAndSmoothScroll() {
       const header = document.getElementById('site-header');
@@ -1164,10 +1201,20 @@
           : 1 - Math.pow(-2 * t + 2, 4) / 2;
       }
 
+      // 取得區塊的視覺對齊錨點（方案A：768px以下單欄排版時，圖文主角區塊對齊圖片上緣，確保圖與標題同屏預覽）
+      function getSectionAnchorEl(targetEl) {
+        if (!targetEl) return null;
+        const isStackedMobile = window.innerWidth <= 768;
+        if (isStackedMobile && (targetEl.id === 'signature' || targetEl.id === 'shoutao')) {
+          return targetEl.querySelector('.signature-media') || targetEl;
+        }
+        return targetEl.querySelector('.section-eyebrow') || targetEl;
+      }
+
       // 動態計算精準目標 Y 座標（貼合導覽列底緣 ＋ 16px 黃金呼吸留白，不受手機網址列收合影響）
       function getExactTargetY(targetEl) {
         if (!targetEl) return 0;
-        const anchorEl = targetEl.querySelector('.section-eyebrow') || targetEl;
+        const anchorEl = getSectionAnchorEl(targetEl);
         const headerHeight = header.getBoundingClientRect().height;
         const elementTop = anchorEl.getBoundingClientRect().top + window.scrollY;
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -1264,7 +1311,7 @@
           for (const link of visibleLinks) {
             const target = document.querySelector(link.getAttribute('href'));
             if (target && target.style.display !== 'none') {
-              const anchorEl = target.querySelector('.section-eyebrow') || target;
+              const anchorEl = getSectionAnchorEl(target);
               const anchorTop = anchorEl.getBoundingClientRect().top + scrollY;
               if (scrollY + headerOffset >= anchorTop) {
                 currentLink = link;
