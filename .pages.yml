@@ -66,14 +66,14 @@ content:
             type: boolean
             default: true
           - name: category
-            label: 系列分類（可直接輸入 4 字分類名稱，如：常態手作、節慶限定、伴手禮盒、經典熱銷）
+            label: 系列分類（可直接輸入 4 字分類名稱，如：人氣招牌、祝壽禮塔、伴手禮盒、節慶限定）
             type: string
-            default: 常態手作
+            default: 人氣招牌
           - name: name
             label: 商品名稱（如：歐式烤年糕、黑香蕉燒餅、中秋月餅）
             type: string
           - name: tag
-            label: 特色小標（如：每日限量、人氣招牌、中秋限定；留白則不顯示）
+            label: 特色小標（如：鎮店代表作、台灣百大伴手禮、中秋限定；留白則不顯示）
             type: string
           - name: price
             label: 規格與價格說明（如：單入 / 禮盒裝，歡迎來電預訂）
@@ -86,8 +86,42 @@ content:
             type: image
             list: true
 
+      - name: reviews_meta
+        label: "④-1 顧客真實回饋 — 標題與總開關（極簡雜誌口碑引述帶）"
+        type: object
+        fields:
+          - name: active
+            label: 總開關：是否顯示顧客真實回饋區塊
+            type: boolean
+            default: true
+          - name: eyebrow
+            label: 英文小標（預設：VOICE OF GUESTS）
+            type: string
+          - name: title
+            label: 區塊標題（預設：來自顧客的真實回饋）
+            type: string
+
+      - name: reviews
+        label: "④-2 顧客真實回饋 — 評論清單（建議 1～3 則，自動自適應欄寬）"
+        type: object
+        list: true
+        fields:
+          - name: visible
+            label: 公開顯示（關閉則暫時隱藏該則評論）
+            type: boolean
+            default: true
+          - name: quote
+            label: 顧客好評內容（直接輸入評語即可，系統會自動加上引號「」）
+            type: text
+          - name: author
+            label: 顧客稱呼或來源（如：高雄陳小姐、Google 評論顧客、三民區老主顧）
+            type: string
+          - name: tag
+            label: 購買品項或場合標籤（如：訂購大真烤壽桃、回購疼某餅禮盒）
+            type: string
+
       - name: faq_meta
-        label: "④-1 常見訂購問答 FAQ — 標題與總開關"
+        label: "⑤-1 常見訂購問答 FAQ — 標題與總開關"
         type: object
         fields:
           - name: active
@@ -99,7 +133,7 @@ content:
             type: string
 
       - name: faqs
-        label: "④-2 常見訂購問答 FAQ — 問答清單（可自由增減）"
+        label: "⑤-2 常見訂購問答 FAQ — 問答清單（可自由增減）"
         type: object
         list: true
         fields:
@@ -115,7 +149,7 @@ content:
             type: text
 
       - name: store
-        label: "⑤ 門市空間與聯絡資訊（含未來 LINE 預留）"
+        label: "⑥ 門市空間與聯絡資訊（含未來 LINE 預留）"
         type: object
         fields:
           - name: name
@@ -163,7 +197,7 @@ content:
             type: string
 
       - name: press_meta
-        label: "⑥-1 最新動態與報導 — 標題設定"
+        label: "⑦-1 最新動態與報導 — 標題設定"
         type: object
         fields:
           - name: eyebrow
@@ -174,7 +208,7 @@ content:
             type: string
 
       - name: press_items
-        label: "⑥-2 最新動態與報導 — 項目清單（支援多筆・關閉或留白自動隱藏）"
+        label: "⑦-2 最新動態與報導 — 項目清單（支援多筆・關閉或留白自動隱藏）"
         type: object
         list: true
         fields:
