@@ -63,6 +63,29 @@
       ]
     }
   ],
+  "reviews_meta": {
+    "active": true
+  },
+  "reviews": [
+    {
+      "visible": true,
+      "quote": "第一次購買老闆人超好，重點是疼某餅入口驚人～～太～太～太好吃了😋芋頭酥、香蕉餅也好吃樣樣驚豔（不會太甜唷）平日當點心及送禮都很合適！❤️",
+      "author": "Ding Ding",
+      "tag": "疼某餅・伴手禮｜Google 評論"
+    },
+    {
+      "visible": true,
+      "quote": "這次聖母聖誕，特別去買了大真烤壽桃，家裡的人都說好吃，下次再跟你們訂！",
+      "author": "謝小姐",
+      "tag": "大真烤壽桃｜Google 評論"
+    },
+    {
+      "visible": true,
+      "quote": "由於住台北10年前買過好吃，10年後再次回購“疼某餅”\n雖然規格不一樣了，但內陷的味道依然沒有改變~超級好吃\n值得再次購買",
+      "author": "徐小姐",
+      "tag": "疼某餅・伴手禮｜Google 評論"
+    }
+  ],
   "faq_meta": {
     "active": true,
     "title": "常見訂購與保存問答"
