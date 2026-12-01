@@ -572,6 +572,18 @@
       letter-spacing: 0.06em;
       margin-bottom: 0.45rem;
     }
+    .seasonal-occasion {
+      font-size: 0.84rem;
+      color: var(--primary);
+      border-left: 2px solid var(--accent);
+      padding-left: 0.65rem;
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.04em;
+    }
+    .seasonal-occasion span {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
     .seasonal-price {
       font-size: 0.92rem;
       color: var(--accent-hover);
@@ -1075,7 +1087,7 @@
       </div>
     </section>
 
-    <!-- 後台控制：嚴選糕點與手作禮盒（支援分類篩選 ＋ 1～3張多圖畫廊） -->
+    <!-- 後台控制：嚴選糕點與手作禮盒（支援分類篩選 ＋ 1～3張多圖畫廊 ＋ 適合場合標示） -->
     <section id="seasonal">
       <div class="seasonal-header">
         <div>
@@ -1193,14 +1205,12 @@
       const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
       let activeScrollAnimId = null;
 
-      // 四次方緩入緩出曲線（easeInOutQuart）：起步輕柔、中段平穩、尾段細膩煞車
       function easeInOutQuart(t) {
         return t < 0.5
           ? 8 * t * t * t * t
           : 1 - Math.pow(-2 * t + 2, 4) / 2;
       }
 
-      // 取得區塊的視覺對齊錨點（方案A：768px以下單欄排版時，圖文主角區塊對齊圖片上緣，確保圖與標題同屏預覽）
       function getSectionAnchorEl(targetEl) {
         if (!targetEl) return null;
         const isStackedMobile = window.innerWidth <= 768;
@@ -1210,7 +1220,6 @@
         return targetEl.querySelector('.section-eyebrow') || targetEl;
       }
 
-      // 動態計算精準目標 Y 座標（貼合導覽列底緣 ＋ 16px 黃金呼吸留白，不受手機網址列收合影響）
       function getExactTargetY(targetEl) {
         if (!targetEl) return 0;
         const anchorEl = getSectionAnchorEl(targetEl);
@@ -1220,7 +1229,6 @@
         return Math.min(Math.max(0, elementTop - headerHeight - 16), maxScroll);
       }
 
-      // 絲滑動態阻尼捲動引擎（650ms ~ 900ms 隨距離自動微調）
       function smoothScrollToTarget(targetEl) {
         if (activeScrollAnimId) {
           cancelAnimationFrame(activeScrollAnimId);
@@ -1232,7 +1240,6 @@
         const distance = Math.abs(initialDestY - startY);
         if (distance < 2) return;
 
-        // 依距離動態計算 650ms ~ 900ms 動畫時長
         const duration = Math.min(900, Math.max(650, 580 + distance * 0.14));
         const startTime = performance.now();
 
@@ -1241,7 +1248,6 @@
           const progress = Math.min(elapsed / duration, 1);
           const eased = easeInOutQuart(progress);
 
-          // 動態重新計算目標位置，確保手機瀏覽器網址列收合時依然精準對齊
           const currentDestY = targetEl ? getExactTargetY(targetEl) : 0;
           const currentY = startY + (currentDestY - startY) * eased;
 
@@ -1261,7 +1267,6 @@
         activeScrollAnimId = requestAnimationFrame(step);
       }
 
-      // 若使用者在動畫中途手動觸碰螢幕或滾動滑輪，立即把控制權還給使用者
       ['wheel', 'touchstart'].forEach(evt => {
         window.addEventListener(evt, () => {
           if (activeScrollAnimId) {
@@ -1328,7 +1333,6 @@
         }
       }
 
-      // 接管全站所有內部錨點（即時檢查當下 href，確保後台填入 LINE 外部網址後 100% 放行跳轉）
       document.querySelectorAll('a').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
           const href = this.getAttribute('href');
@@ -1370,7 +1374,7 @@
         if (!res.ok) return;
         const data = await res.json();
 
-        // 1. 最新公告橫幅（單行靜態 ＋ 暖金呼吸圓點 ／ 多行自動垂直淡入輪播 ＋ 2.5~12秒防呆護欄）
+        // 1. 最新公告橫幅
         if (data.notice && data.notice.active && data.notice.text && data.notice.text.trim() !== '') {
           const badgeEl = document.getElementById('cms-notice-badge');
           if (data.notice.badge && data.notice.badge.trim() !== '') {
@@ -1431,7 +1435,7 @@
           if (data.hero.description) document.getElementById('cms-hero-motto').textContent = data.hero.description;
         }
 
-        // 3. 嚴選糕點與手作禮盒（支援分類標籤篩選 ＋ 1～3 張多圖畫廊切換 ＋ 手機左右滑動）
+        // 3. 嚴選糕點與手作禮盒（支援分類標籤篩選 ＋ 適合場合標示 ＋ 1～3 張多圖畫廊切換）
         const metaActive = data.seasonal_meta ? (data.seasonal_meta.active !== false) : true;
         if (data.seasonal_meta) {
           if (data.seasonal_meta.eyebrow) document.getElementById('cms-seasonal-eyebrow').textContent = data.seasonal_meta.eyebrow;
@@ -1476,6 +1480,10 @@
                 </div>
               ` : '';
 
+              const occasionHtml = item.occasion && item.occasion.trim() !== ''
+                ? `<div class="seasonal-occasion">適合場合｜<span>${item.occasion.trim()}</span></div>`
+                : '';
+
               return `
                 <div class="seasonal-item${isReversed}">
                   <div class="product-gallery" data-images='${JSON.stringify(imgList)}' data-current="0">
@@ -1491,6 +1499,7 @@
                       ${item.tag && item.tag.trim() !== '' ? `<span class="seasonal-tag">${item.tag}</span>` : ''}
                     </div>
                     <h3>${item.name || ''}</h3>
+                    ${occasionHtml}
                     ${item.price && item.price.trim() !== '' ? `<div class="seasonal-price">${item.price}</div>` : ''}
                     <p>${item.description || ''}</p>
                   </div>
@@ -1565,7 +1574,7 @@
           document.getElementById('nav-seasonal').style.display = 'inline-block';
         }
 
-        // 4. 常見訂購問答 FAQ（智慧展開：僅 1 題時預設展開，2 題以上預設全部收合）
+        // 4. 常見訂購問答 FAQ
         const faqActive = data.faq_meta ? (data.faq_meta.active !== false) : true;
         if (data.faq_meta && data.faq_meta.title) {
           document.getElementById('cms-faq-title').textContent = data.faq_meta.title;
@@ -1606,7 +1615,7 @@
           document.head.appendChild(scriptEl);
         }
 
-        // 5. 門市資訊、後台可控副標與亮點、慢速交叉淡入氛圍照片集與未來 LINE 官方帳號自動連動
+        // 5. 門市資訊與未來 LINE 官方帳號自動連動
         if (data.store) {
           if (data.store.name) document.getElementById('cms-store-name').textContent = data.store.name;
           if (data.store.subtitle && data.store.subtitle.trim() !== '') {
@@ -1635,7 +1644,6 @@
             document.getElementById('cms-store-address').textContent = data.store.address + '（開啟地圖）';
           }
 
-          // 向下相容單張字串或新版多張陣列，啟動純淨慢速交叉淡入淡出（Slow Cross-Fade, 3~15秒護欄）
           let storeImgs = [];
           if (Array.isArray(data.store.image)) {
             storeImgs = data.store.image.filter(Boolean).map(src => src.replace(/^\//, ''));
@@ -1678,7 +1686,6 @@
 
           if (data.store.line_url && data.store.line_url.trim() !== '') {
             let lineUrl = data.store.line_url.trim();
-            // 若後台僅輸入 @ID 或未編碼的 @ 符號，自動轉換為標準手機直達喚醒網址
             if (lineUrl.startsWith('@')) {
               lineUrl = 'https://line.me/R/ti/p/' + encodeURIComponent(lineUrl);
             } else if (/^https?:\/\/line\.me\/R\/ti\/p\/@/i.test(lineUrl)) {
@@ -1699,7 +1706,7 @@
           }
         }
 
-        // 6. 最新動態與報導（支援多筆清單・關閉或未輸入自動隱藏・未填網址自動降級純文字）
+        // 6. 最新動態與報導（支援多筆清單・分類標籤如「顧客好評」・留白網址自動降級純文字）
         if (data.press_meta) {
           if (data.press_meta.eyebrow && data.press_meta.eyebrow.trim() !== '') {
             document.getElementById('cms-press-eyebrow').textContent = data.press_meta.eyebrow.trim();
