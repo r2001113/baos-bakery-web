@@ -64,6 +64,29 @@
       ]
     }
   ],
+  "reviews_meta": {
+    "active": true
+  },
+  "reviews": [
+    {
+      "visible": true,
+      "quote": "鳳凰酥和蛋黃酥鹹蛋黃比例超高、小月餅白鳳豆沙口感特別，三喜禮盒一次吃到三種美味！",
+      "author": "陳小姐",
+      "tag": "三喜禮盒｜Google 評論"
+    },
+    {
+      "visible": true,
+      "quote": "第一次購買，疼某餅入口驚豔、太好吃了！芋頭酥和香蕉餅也同樣不甜膩，平日當點心或送禮都很合適。",
+      "author": "Ding Ding",
+      "tag": "疼某餅・伴手禮｜Google 評論"
+    },
+    {
+      "visible": true,
+      "quote": "老闆人超好，蛋黃酥超級好吃，3天就買了21顆！疼某餅和牛軋糖餅也非常好吃，3天內全都嚐了個遍。",
+      "author": "黃先生",
+      "tag": "蛋黃酥・疼某餅｜Google 評論"
+    }
+  ],
   "faq_meta": {
     "active": true,
     "title": "常見訂購與保存問答"
@@ -141,21 +164,6 @@
       "label": "專題報導",
       "title": "品牌工藝故事與特色介紹",
       "url": "https://www.estwedding.com/archives/8396"
-    },
-    {
-      "visible": true,
-      "label": "顧客好評",
-      "title": "「鳳凰酥和蛋黃酥鹹蛋黃比例超高、小月餅白鳳豆沙口感特別，三喜禮盒一次吃到三種美味！」—— 陳小姐（Google 評論）"
-    },
-    {
-      "visible": true,
-      "label": "顧客好評",
-      "title": "第一次購買老闆人超好，重點是疼某餅入口驚人～～太～太～太好吃了😋芋頭酥、香蕉餅也好吃樣樣驚豔（不會太甜唷）平日當點心及送禮都很合適！❤️ …—— Ding Ding（Google 評論）"
-    },
-    {
-      "visible": true,
-      "label": "顧客好評",
-      "title": "老闆人超好，蛋黃酥超級好吃，蛋黃酥3天買了21顆XD 疼某餅及牛軋糖餅也非常好吃，3天內全都嚐了個遍，謝謝大方的老闆。—— 黃先生（Google 評論）"
     }
   ]
 }
