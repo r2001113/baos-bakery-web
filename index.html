@@ -409,7 +409,7 @@
       left: 0;
     }
 
-    /* 嚴選糕點與禮盒（分類篩選 ＋ 1～3張多圖畫廊 ＋ 電腦左右交錯 ＋ 明確分隔線） */
+    /* 招牌商品與節慶禮盒（分類篩選 ＋ 1～3張多圖畫廊 ＋ 電腦左右交錯 ＋ 明確分隔線） */
     #seasonal {
       display: none;
     }
@@ -1090,7 +1090,7 @@
     <nav id="main-nav">
       <a href="#signature">疼某餅</a>
       <a href="#shoutao">大真烤壽桃</a>
-      <a href="#seasonal" id="nav-seasonal" style="display: none;">嚴選糕點</a>
+      <a href="#seasonal" id="nav-seasonal" style="display: none;">招牌商品</a>
       <a href="#about">品牌故事</a>
       <a href="#faq" id="nav-faq" style="display: none;">訂購問答</a>
       <a href="#contact">聯絡我們</a>
@@ -1162,12 +1162,12 @@
       </div>
     </section>
 
-    <!-- 後台控制：嚴選糕點與手作禮盒 -->
+    <!-- 後台控制：招牌商品與節慶禮盒 -->
     <section id="seasonal">
       <div class="seasonal-header">
         <div>
           <span class="section-eyebrow" id="cms-seasonal-eyebrow">HANDCRAFTED SELECTION</span>
-          <h2 id="cms-seasonal-title">嚴選糕點與手作禮盒</h2>
+          <h2 id="cms-seasonal-title">招牌商品與節慶禮盒</h2>
         </div>
         <div class="category-tabs" id="cms-category-tabs" role="tablist"></div>
       </div>
@@ -1519,7 +1519,7 @@
           if (data.hero.description) document.getElementById('cms-hero-motto').textContent = data.hero.description;
         }
 
-        // 3. 嚴選糕點與手作禮盒
+        // 3. 招牌商品與節慶禮盒
         const metaActive = data.seasonal_meta ? (data.seasonal_meta.active !== false) : true;
         if (data.seasonal_meta) {
           if (data.seasonal_meta.eyebrow) document.getElementById('cms-seasonal-eyebrow').textContent = data.seasonal_meta.eyebrow;
@@ -1572,7 +1572,7 @@
                 <div class="seasonal-item${isReversed}">
                   <div class="product-gallery" data-images='${JSON.stringify(imgList)}' data-current="0">
                     <div class="gallery-main-wrap">
-                      <img src="${imgList[0]}" alt="${item.name || '綠州堡嚴選糕點'}" class="gallery-main-img" loading="lazy">
+                      <img src="${imgList[0]}" alt="${item.name || '綠州堡招牌商品'}" class="gallery-main-img" loading="lazy">
                       ${hasMulti ? `<span class="gallery-counter">1 / ${imgList.length}</span>` : ''}
                     </div>
                     ${thumbsHtml}
