@@ -9,25 +9,21 @@ content:
     path: content.json
     fields:
       - name: notice
-        label: "① 頂部最新公告"
-        description: 支援單行靜態顯示；按 Enter 換行輸入多行則自動垂直淡入輪播
+        label: "① 頂部最新公告（支援單行靜態 ／ Enter換行多則垂直輪播）"
         type: object
         fields:
           - name: active
-            label: 顯示頂部公告橫幅
+            label: 總開關：是否顯示頂部公告橫幅
             type: boolean
             default: true
           - name: badge
-            label: 前置標籤文字
-            description: 例如：節慶預購、公休通知（留白則僅顯示暖金呼吸圓點）
+            label: 前置標籤文字（如：節慶預購、公休通知；留白則僅顯示暖金呼吸圓點）
             type: string
           - name: text
-            label: 公告內容
-            description: 單行＝靜態顯示；按 Enter 換行輸入多行＝自動垂直輪播
+            label: 公告內容（單行＝靜態顯示；按 Enter 換行輸入多行＝自動垂直淡入輪播）
             type: text
           - name: interval
-            label: 多則輪播間隔秒數
-            description: 預設 4.5 秒（系統限制範圍 2.5～12 秒）
+            label: 多則輪播間隔秒數（預設 4.5 秒；系統限制範圍 2.5～12 秒）
             type: number
             default: 4.5
 
@@ -36,209 +32,118 @@ content:
         type: object
         fields:
           - name: subtitle
-            label: 頂部小標
-            description: 預設：SINCE 1999・高雄老字號・台灣百大伴手禮
+            label: 頂部小標（預設：SINCE 1999・高雄老字號・台灣百大伴手禮）
             type: string
           - name: title
-            label: 品牌主標題
-            description: 預設：綠州堡烘焙・大真烤壽桃
+            label: 品牌主標題（預設：綠州堡烘焙・大真烤壽桃）
             type: string
           - name: description
-            label: 品牌核心標語
-            description: 預設：「用心做好餅，是綠州堡最大的堅持。」
+            label: 品牌核心標語（預設：「用心做好餅，是綠州堡最大的堅持。」）
             type: string
 
       - name: seasonal_meta
-        label: "③-1 嚴選糕點專區 — 標題與總開關"
+        label: "③-1 招牌商品專區 — 標題與總開關"
         type: object
         fields:
           - name: active
-            label: 顯示嚴選糕點專區
-            description: 關閉時整區隱藏；開啟時僅顯示下方設為「上架」的商品
+            label: 專區總開關（關閉時整區隱藏；開啟時僅顯示下方設為「上架」的商品）
             type: boolean
             default: true
           - name: eyebrow
-            label: 英文小標
-            description: 預設：HANDCRAFTED SELECTION
+            label: 英文小標（預設：HANDCRAFTED SELECTION）
             type: string
           - name: title
-            label: 區塊主標題
-            description: 預設：嚴選糕點與手作禮盒
+            label: 區塊主標題（預設：招牌商品與節慶禮盒）
             type: string
 
       - name: seasonal_products
-        label: "③-2 嚴選糕點專區 — 商品清單"
-        description: 支援分類篩選・1～3張多圖・草稿預排（點擊各列可展開編輯）
+        label: "③-2 招牌商品專區 — 商品清單（支援分類篩選・1～3張多圖・草稿預排）"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-          fields:
-            - name
-            - category
+        list: true
         fields:
           - name: visible
-            label: 上架狀態
-            description: 綠色開啟 = 公開顯示 ／ 灰色關閉 = 暫不開放預排中
+            label: 上架狀態（綠色開啟 = 公開顯示 ／ 灰色關閉 = 暫不開放預排中）
             type: boolean
             default: true
           - name: category
-            label: 系列分類
-            description: 可直接輸入 4 字分類名稱，如：常態手作、節慶限定、伴手禮盒、經典熱銷
+            label: 系列分類（可直接輸入 4 字分類名稱，如：常態手作、節慶限定、伴手禮盒、經典熱銷）
             type: string
             default: 常態手作
           - name: name
-            label: 商品名稱
-            description: 例如：歐式烤年糕、黑香蕉燒餅、中秋月餅
+            label: 商品名稱（如：歐式烤年糕、黑香蕉燒餅、中秋月餅）
             type: string
           - name: tag
-            label: 特色小標
-            description: 例如：每日限量、人氣招牌、中秋限定（留白則不顯示）
-            type: string
-          - name: occasion
-            label: 適合場合（選填）
-            description: 例如：神明聖誕・長輩祝壽・公司開工（留白則自動隱藏）
+            label: 特色小標（如：每日限量、人氣招牌、中秋限定；留白則不顯示）
             type: string
           - name: price
-            label: 規格與價格說明
-            description: 例如：單入 / 禮盒裝，歡迎來電預訂
+            label: 規格與價格說明（如：單入 / 禮盒裝，歡迎來電預訂）
             type: string
           - name: description
-            label: 商品口感與特色介紹
-            description: 支援 Enter 換行
+            label: 商品口感與特色介紹（支援 Enter 換行）
             type: text
           - name: images
-            label: 商品照片集
-            description: 可上傳或選取 1～3 張，第 1 張為主圖，支援拖曳調整順序
+            label: 商品照片集（可上傳或選取 1～3 張，第 1 張為主圖，支援拖曳調整順序）
             type: image
             list: true
 
-      - name: reviews_meta
-        label: "④-1 顧客真實回饋 — 標題與總開關"
-        description: 獨立輕量口碑帶（顯示於門市空間與常見問答之間，建議精選 3 則）
-        type: object
-        fields:
-          - name: active
-            label: 顯示顧客真實回饋區塊
-            description: 關閉或下方無公開評論時，整區自動隱藏
-            type: boolean
-            default: true
-          - name: eyebrow
-            label: 英文小標
-            description: 預設：VOICE OF GUESTS
-            type: string
-          - name: title
-            label: 區塊標題
-            description: 預設：來自顧客的真實回饋
-            type: string
-
-      - name: reviews
-        label: "④-2 顧客真實回饋 — 評論清單"
-        description: 建議精選 3 則（電腦版自動排成三欄，保留真實口語溫度）
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-          fields:
-            - author
-            - tag
-        fields:
-          - name: visible
-            label: 公開顯示
-            description: 關閉則暫時隱藏該則
-            type: boolean
-            default: true
-          - name: quote
-            label: 顧客評論內容
-            description: 建議精簡為 40～75 字內的真實口感與購買心得（不需加頭尾引號，系統會自動加上）
-            type: text
-          - name: author
-            label: 顧客稱謂
-            description: 例如：高雄・陳小姐、黄先生
-            type: string
-          - name: tag
-            label: 品項或來源標註（選填）
-            description: 例如：三喜禮盒｜Google 評論、疼某餅｜Google 評論
-            type: string
-
       - name: faq_meta
-        label: "⑤-1 常見訂購問答 FAQ — 標題與總開關"
+        label: "④-1 常見訂購問答 FAQ — 標題與總開關"
         type: object
         fields:
           - name: active
-            label: 顯示常見訂購問答區塊
+            label: 總開關：是否顯示常見訂購問答區塊
             type: boolean
             default: true
           - name: title
-            label: 區塊標題
-            description: 預設：常見訂購與保存問答
+            label: 區塊標題（預設：常見訂購與保存問答）
             type: string
 
       - name: faqs
-        label: "⑤-2 常見訂購問答 FAQ — 問答清單"
-        description: 可自由增減與拖曳排序（點擊各題可展開編輯）
+        label: "④-2 常見訂購問答 FAQ — 問答清單（可自由增減）"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-          fields:
-            - question
+        list: true
         fields:
           - name: visible
-            label: 公開顯示
-            description: 關閉則暫時隱藏該題
+            label: 公開顯示（關閉則暫時隱藏該題）
             type: boolean
             default: true
           - name: question
             label: 顧客常問問題
             type: string
           - name: answer
-            label: 詳細解答說明
-            description: 支援 Enter 換行與空白縮排
+            label: 詳細解答說明（支援 Enter 換行與空白縮排）
             type: text
 
       - name: store
-        label: "⑥ 門市空間與聯絡資訊"
+        label: "⑤ 門市空間與聯絡資訊（含未來 LINE 預留）"
         type: object
         fields:
           - name: name
-            label: 門市標題
-            description: 例如：本店 或 建興路本店
+            label: 門市標題（如：本店 或 建興路本店）
             type: string
           - name: subtitle
-            label: 門市副標題
-            description: 預設：溫潤木質空間・誠心款待每一位來客
+            label: 門市副標題（預設：溫潤木質空間・誠心款待每一位來客）
             type: string
           - name: description
             label: 門市簡介段落
             type: text
           - name: highlights
-            label: 門市特色亮點清單
-            description: 建議維持 3 項，每項右側說明控制在 14 字內不折行
+            label: 門市特色亮點清單（建議維持 3 項，每項右側說明控制在 14 字內不折行）
             type: object
-            list:
-              collapsible:
-                collapsed: true
-              fields:
-                - title
-                - text
+            list: true
             fields:
               - name: title
-                label: 亮點標題
-                description: 例如：每日新鮮現烤
+                label: 亮點標題（如：每日新鮮現烤）
                 type: string
               - name: text
-                label: 亮點說明
-                description: 例如：熱騰出爐，歡迎門市親自挑選
+                label: 亮點說明（如：熱騰出爐，歡迎門市親自挑選）
                 type: string
           - name: image
-            label: 門市環境照片集
-            description: 選 1 張＝靜態主圖；選 2～3 張＝慢速交叉淡入氛圍輪播
+            label: 門市環境照片集（選 1 張＝靜態主圖；選 2～3 張＝慢速交叉淡入氛圍輪播）
             type: image
             list: true
           - name: fade_interval
-            label: 門市多圖淡入切換秒數
-            description: 預設 5 秒（系統限制範圍 3～15 秒）
+            label: 門市多圖淡入切換秒數（預設 5 秒；系統限制範圍 3～15 秒）
             type: number
             default: 5
           - name: phone
@@ -251,52 +156,38 @@ content:
             label: 門市地址
             type: string
           - name: line_url
-            label: LINE 官方帳號連結
-            description: 留白則暫不顯示；可填網址或 @ID
+            label: 【未來擴充】LINE 官方帳號連結（留白則暫不顯示）
             type: string
           - name: line_label
-            label: LINE 顯示文字
-            description: 例如：加入官方 LINE 線上預訂
+            label: 【未來擴充】LINE 顯示文字（例如：加入官方 LINE 線上預訂）
             type: string
 
       - name: press_meta
-        label: "⑦-1 最新動態與報導 — 標題設定"
+        label: "⑥-1 最新動態與報導 — 標題設定"
         type: object
         fields:
           - name: eyebrow
-            label: 英文小標
-            description: 預設：NEWS & PRESS
+            label: 英文小標（預設：NEWS & PRESS）
             type: string
           - name: title
-            label: 區塊標題
-            description: 預設：最新動態與報導
+            label: 區塊標題（預設：最新動態與報導）
             type: string
 
       - name: press_items
-        label: "⑦-2 最新動態與報導 — 項目清單"
-        description: 建議維持 4 筆以內（粉專、IG、媒體報導），與左側門市資訊保持對稱平衡
+        label: "⑥-2 最新動態與報導 — 項目清單（支援多筆・關閉或留白自動隱藏）"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-          fields:
-            - label
-            - title
+        list: true
         fields:
           - name: visible
-            label: 公開顯示
-            description: 關閉則暫時隱藏該筆
+            label: 公開顯示（關閉則暫時隱藏該筆）
             type: boolean
             default: true
           - name: label
-            label: 左側分類標籤
-            description: 建議 4 字，如：官方粉專、官方 IG、專題報導、媒體採訪、榮獲肯定
+            label: 左側分類標籤（建議 4 字，如：官方粉專、專題報導、媒體採訪、榮獲肯定）
             type: string
           - name: title
-            label: 連結或內容標題
-            description: 例如：綠州堡烘焙 Facebook 粉絲專頁
+            label: 連結或內容標題（如：綠州堡烘焙 Facebook 粉絲專頁）
             type: string
           - name: url
-            label: 外部連結網址（選填）
-            description: 有填寫會自動加上連結與 ↗ 箭頭；留白則以純文字顯示
+            label: 外部連結網址（有填寫會自動加上連結與 ↗ 箭頭；留白則以純文字顯示）
             type: string
