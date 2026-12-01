@@ -724,30 +724,39 @@
     }
     .review-quote-item {
       border-left: 2px solid var(--accent);
-      padding: 0.25rem 0 0.25rem 1.25rem;
+      padding: 0.2rem 0 0.2rem 1.25rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
+      justify-content: flex-start;
+      gap: 1.1rem;
     }
     .review-quote-text {
       font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 400;
       color: var(--text);
       line-height: 1.85;
       letter-spacing: 0.03em;
+      text-indent: -0.5em;
       white-space: pre-wrap;
     }
     .review-quote-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
       font-size: 0.82rem;
       font-weight: 300;
       color: var(--text-muted);
       letter-spacing: 0.05em;
+      line-height: 1.5;
     }
     .review-quote-meta strong {
       font-weight: 500;
       color: var(--primary);
+    }
+    .review-quote-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     /* 常見訂購問答 FAQ（極簡手風琴折疊設計，去卡片化） */
@@ -1675,14 +1684,16 @@
             const rawQuote = item.quote.trim().replace(/^「|」$/g, '');
             const authorText = item.author ? item.author.trim() : '';
             const tagText = item.tag ? item.tag.trim() : '';
-            const metaParts = [];
-            if (authorText) metaParts.push(`<strong>${authorText}</strong>`);
-            if (tagText) metaParts.push(tagText);
 
             return `
               <article class="review-quote-item">
                 <p class="review-quote-text">「${rawQuote}」</p>
-                ${metaParts.length > 0 ? `<div class="review-quote-meta">— ${metaParts.join('｜')}</div>` : ''}
+                ${(authorText || tagText) ? `
+                  <div class="review-quote-meta">
+                    ${authorText ? `<strong>— ${authorText}</strong>` : ''}
+                    ${tagText ? `<span class="review-quote-tag">${tagText}</span>` : ''}
+                  </div>
+                ` : ''}
               </article>
             `;
           }).join('');
