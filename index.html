@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://www.baos-bakery.com.tw/">
   <meta property="og:image" content="https://www.baos-bakery.com.tw/images/tengmou-cake.jpg">
 
-  <!-- Google 在地商家結構化資料（LocalBusiness / Bakery Schema） -->
-  <script type="application/ld+json">
+  <!-- Google 在地商家結構化資料（LocalBusiness / Bakery Schema，支援自動同步 Pages CMS） -->
+  <script type="application/ld+json" id="bakery-schema">
   {
     "@context": "https://schema.org",
     "@type": "Bakery",
@@ -1745,7 +1745,7 @@
           document.head.appendChild(scriptEl);
         }
 
-        // 6. 門市資訊與未來 LINE 官方帳號自動連動
+        // 6. 門市資訊、LINE 官方帳號與 Google 結構化資料（JSON-LD）自動同步
         if (data.store) {
           if (data.store.name) document.getElementById('cms-store-name').textContent = data.store.name;
           if (data.store.subtitle && data.store.subtitle.trim() !== '') {
@@ -1833,6 +1833,37 @@
             mobileLine.href = lineUrl;
             mobileLine.style.display = 'block';
             document.getElementById('mobile-bottom-bar').classList.add('has-line');
+          }
+
+          // 自動同步 Pages CMS 門市資訊至 Google 結構化資料（JSON-LD）
+          const schemaEl = document.getElementById('bakery-schema');
+          if (schemaEl) {
+            try {
+              const schemaData = JSON.parse(schemaEl.textContent);
+              if (data.store.phone) {
+                const digits = data.store.phone.replace(/[^0-9]/g, '');
+                if (digits.startsWith('09') && digits.length === 10) {
+                  schemaData.telephone = '+886-' + digits.slice(1, 4) + '-' + digits.slice(4, 7) + '-' + digits.slice(7);
+                } else if (digits.startsWith('0') && digits.length >= 9) {
+                  schemaData.telephone = '+886-' + digits.slice(1, 2) + '-' + digits.slice(2, 6) + '-' + digits.slice(6);
+                }
+              }
+              if (data.store.address && schemaData.address) {
+                const addrText = data.store.address.trim();
+                const streetMatch = addrText.match(/區(?:[^市區鄉鎮里]+里)?(.+)$/);
+                if (streetMatch && streetMatch[1]) {
+                  schemaData.address.streetAddress = streetMatch[1].trim();
+                }
+              }
+              if (data.store.hours) {
+                const timeMatch = data.store.hours.match(/(\d{1,2}:\d{2})\s*[-~～至]\s*(\d{1,2}:\d{2})/);
+                if (timeMatch && Array.isArray(schemaData.openingHoursSpecification) && schemaData.openingHoursSpecification[0]) {
+                  schemaData.openingHoursSpecification[0].opens = timeMatch[1].padStart(5, '0');
+                  schemaData.openingHoursSpecification[0].closes = timeMatch[2].padStart(5, '0');
+                }
+              }
+              schemaEl.textContent = JSON.stringify(schemaData);
+            } catch (err) {}
           }
         }
 
