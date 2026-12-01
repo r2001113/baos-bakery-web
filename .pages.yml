@@ -113,8 +113,56 @@ content:
             type: image
             list: true
 
+      - name: reviews_meta
+        label: "④-1 顧客真實回饋 — 標題與總開關"
+        description: 獨立輕量口碑帶（顯示於門市空間與常見問答之間，建議精選 3 則）
+        type: object
+        fields:
+          - name: active
+            label: 顯示顧客真實回饋區塊
+            description: 關閉或下方無公開評論時，整區自動隱藏
+            type: boolean
+            default: true
+          - name: eyebrow
+            label: 英文小標
+            description: 預設：VOICE OF GUESTS
+            type: string
+          - name: title
+            label: 區塊標題
+            description: 預設：來自顧客的真實回饋
+            type: string
+
+      - name: reviews
+        label: "④-2 顧客真實回饋 — 評論清單"
+        description: 建議精選 3 則（電腦版自動排成三欄，保留真實口語溫度）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+          fields:
+            - author
+            - tag
+        fields:
+          - name: visible
+            label: 公開顯示
+            description: 關閉則暫時隱藏該則
+            type: boolean
+            default: true
+          - name: quote
+            label: 顧客評論內容
+            description: 建議精簡為 40～75 字內的真實口感與購買心得（不需加頭尾引號，系統會自動加上）
+            type: text
+          - name: author
+            label: 顧客稱謂
+            description: 例如：高雄・陳小姐、黄先生
+            type: string
+          - name: tag
+            label: 品項或來源標註（選填）
+            description: 例如：三喜禮盒｜Google 評論、疼某餅｜Google 評論
+            type: string
+
       - name: faq_meta
-        label: "④-1 常見訂購問答 FAQ — 標題與總開關"
+        label: "⑤-1 常見訂購問答 FAQ — 標題與總開關"
         type: object
         fields:
           - name: active
@@ -127,7 +175,7 @@ content:
             type: string
 
       - name: faqs
-        label: "④-2 常見訂購問答 FAQ — 問答清單"
+        label: "⑤-2 常見訂購問答 FAQ — 問答清單"
         description: 可自由增減與拖曳排序（點擊各題可展開編輯）
         type: object
         list:
@@ -150,7 +198,7 @@ content:
             type: text
 
       - name: store
-        label: "⑤ 門市空間與聯絡資訊"
+        label: "⑥ 門市空間與聯絡資訊"
         type: object
         fields:
           - name: name
@@ -212,7 +260,7 @@ content:
             type: string
 
       - name: press_meta
-        label: "⑥-1 最新動態與報導 — 標題設定"
+        label: "⑦-1 最新動態與報導 — 標題設定"
         type: object
         fields:
           - name: eyebrow
@@ -225,8 +273,8 @@ content:
             type: string
 
       - name: press_items
-        label: "⑥-2 最新動態與報導 — 項目清單"
-        description: 支援多筆報導、粉專連結或「顧客好評」短評（留白網址自動以純文字顯示）
+        label: "⑦-2 最新動態與報導 — 項目清單"
+        description: 建議維持 4 筆以內（粉專、IG、媒體報導），與左側門市資訊保持對稱平衡
         type: object
         list:
           collapsible:
@@ -242,11 +290,11 @@ content:
             default: true
           - name: label
             label: 左側分類標籤
-            description: 建議 4 字，如：官方粉專、專題報導、媒體採訪、榮獲肯定、顧客好評
+            description: 建議 4 字，如：官方粉專、官方 IG、專題報導、媒體採訪、榮獲肯定
             type: string
           - name: title
             label: 連結或內容標題
-            description: 例如：綠州堡烘焙 Facebook 粉絲專頁，或顧客好評短句
+            description: 例如：綠州堡烘焙 Facebook 粉絲專頁
             type: string
           - name: url
             label: 外部連結網址（選填）
