@@ -10,6 +10,7 @@
 
   <link rel="canonical" href="https://www.baos-bakery.com.tw/">
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <link rel="preload" href="content.json" as="fetch" crossorigin>
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
@@ -1453,7 +1454,7 @@
   <script>
     (async function loadCmsContent() {
       try {
-        const res = await fetch('content.json?v=' + Date.now());
+        const res = await fetch('content.json', { cache: 'no-cache' });
         if (!res.ok) return;
         const data = await res.json();
 
