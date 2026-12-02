@@ -95,16 +95,19 @@
       overflow-x: clip;
       max-width: 100%;
       -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
     }
     img {
       -webkit-touch-callout: none;
-      pointer-events: none;
     }
-    .clean-list, .clean-list a, .clean-list span {
-      -webkit-user-select: text;
-      user-select: text;
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    section:focus {
+      outline: none;
     }
 
     h1, h2, h3, .brand-text, .motto, .story-quote {
@@ -195,6 +198,7 @@
       background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
       padding: 0.6rem 5%;
+      min-height: 2.55rem;
       text-align: center;
       font-size: 0.88rem;
       line-height: 1.55;
@@ -341,6 +345,7 @@
     }
     .signature-img {
       width: 100%;
+      height: auto;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       border-radius: 12px;
@@ -349,6 +354,7 @@
     }
     .shoutao-featured-img {
       width: 100%;
+      height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       object-position: 78% center;
@@ -918,6 +924,19 @@
       border-top: 1px solid rgba(230, 218, 203, 0.65);
     }
 
+    /* 尊重使用者「減少動態效果」系統設定 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .notice-pulse-dot {
+        animation: none;
+      }
+    }
+
     /* 平板直向與中等寬度視窗微調（769px ~ 1024px） */
     @media (max-width: 1024px) and (min-width: 769px) {
       header {
@@ -1085,10 +1104,10 @@
 
   <header id="site-header">
     <a href="#" class="brand">
-      <img src="images/logo.jpg" alt="綠州堡烘焙 Logo" class="brand-logo">
+      <img src="images/logo.jpg" alt="綠州堡烘焙 Logo" class="brand-logo" width="34" height="34" draggable="false">
       <span class="brand-text">綠州堡烘焙</span>
     </a>
-    <nav id="main-nav">
+    <nav id="main-nav" aria-label="主要導覽">
       <a href="#signature">疼某餅</a>
       <a href="#shoutao">大真烤壽桃</a>
       <a href="#seasonal" id="nav-seasonal" style="display: none;">招牌商品</a>
@@ -1100,7 +1119,7 @@
   </header>
 
   <!-- 後台控制：最新公告橫幅 -->
-  <div class="notice-banner" id="cms-notice-banner">
+  <div class="notice-banner" id="cms-notice-banner" aria-live="off">
     <div class="notice-inner" id="cms-notice-inner">
       <span class="notice-pulse-dot" aria-hidden="true"></span>
       <span class="notice-badge" id="cms-notice-badge"></span>
@@ -1110,13 +1129,13 @@
 
   <main>
     <section id="hero">
-      <img src="images/logo.jpg" alt="綠州堡烘焙 BAOS BAKERY" class="hero-logo">
+      <img src="images/logo.jpg" alt="綠州堡烘焙 BAOS BAKERY" class="hero-logo" width="124" height="124" draggable="false">
       <p class="hero-meta" id="cms-hero-meta">SINCE 1999・高雄老字號・台灣百大伴手禮</p>
       <h1 id="cms-hero-title">綠州堡烘焙・大真烤壽桃</h1>
       <p class="hero-motto" id="cms-hero-motto">「用心做好餅，是綠州堡最大的堅持。」</p>
       <a href="#signature" class="scroll-cue" aria-label="向下瀏覽">
         <span>往下品味</span>
-        <span class="scroll-line"></span>
+        <span class="scroll-line" aria-hidden="true"></span>
       </a>
     </section>
 
@@ -1124,7 +1143,7 @@
     <section id="signature">
       <div class="signature-layout">
         <div class="signature-media">
-          <img src="images/tengmou-cake.jpg" alt="綠州堡烘焙代表作疼某餅" class="signature-img" loading="lazy">
+          <img src="images/tengmou-cake.jpg" alt="綠州堡烘焙代表作疼某餅" class="signature-img" width="800" height="1000" loading="lazy" draggable="false">
         </div>
         <div class="signature-content">
           <span class="section-eyebrow">鎮店代表作</span>
@@ -1145,7 +1164,7 @@
     <section id="shoutao">
       <div class="signature-layout is-reversed">
         <div class="signature-media">
-          <img src="images/shoutao.jpg" alt="綠州堡烘焙經典手作大真烤壽桃特寫" class="shoutao-featured-img" loading="lazy">
+          <img src="images/shoutao.jpg" alt="綠州堡烘焙經典手作大真烤壽桃特寫" class="shoutao-featured-img" width="800" height="600" loading="lazy" draggable="false">
         </div>
         <div class="signature-content">
           <span class="section-eyebrow">經典手作傳承</span>
@@ -1169,7 +1188,7 @@
           <span class="section-eyebrow" id="cms-seasonal-eyebrow">HANDCRAFTED SELECTION</span>
           <h2 id="cms-seasonal-title">招牌商品與節慶禮盒</h2>
         </div>
-        <div class="category-tabs" id="cms-category-tabs" role="tablist"></div>
+        <div class="category-tabs" id="cms-category-tabs" role="group" aria-label="商品分類篩選"></div>
       </div>
       <div class="seasonal-list" id="cms-seasonal-list"></div>
     </section>
@@ -1189,8 +1208,8 @@
       </div>
       <div class="store-showcase">
         <div class="store-ambient-frame" id="cms-store-frame">
-          <img src="images/store.jpg" alt="綠州堡烘焙高雄三民區門市空間" class="store-ambient-img is-visible" id="cms-store-img-a" loading="lazy">
-          <img src="images/store.jpg" alt="綠州堡烘焙門市陳列氛圍" class="store-ambient-img" id="cms-store-img-b" loading="lazy">
+          <img src="images/store-01.jpg" alt="綠州堡烘焙高雄三民區門市空間" class="store-ambient-img is-visible" id="cms-store-img-a" width="800" height="600" loading="lazy" draggable="false">
+          <img src="images/store-01.jpg" alt="綠州堡烘焙門市陳列氛圍" class="store-ambient-img" id="cms-store-img-b" width="800" height="600" loading="lazy" draggable="false">
         </div>
         <div class="store-info-content">
           <span class="section-eyebrow">FLAGSHIP STORE</span>
@@ -1263,23 +1282,6 @@
     <p>&copy; 1999–2026 綠州堡烘焙 / 大真烤壽桃. All Rights Reserved.</p>
   </footer>
 
-  <!-- 智慧型反複製與圖片保護腳本 -->
-  <script>
-    document.addEventListener('contextmenu', function(e) {
-      if (!e.target.closest('.clean-list')) {
-        e.preventDefault();
-      }
-    });
-    document.addEventListener('keydown', function(e) {
-      if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'a'].includes(e.key.toLowerCase())) {
-        const selection = window.getSelection().toString();
-        if (!selection) {
-          e.preventDefault();
-        }
-      }
-    });
-  </script>
-
   <!-- 導覽列滾動監聽與阻尼捲動引擎 -->
   <script>
     (function initNavAndSmoothScroll() {
@@ -1287,7 +1289,9 @@
       const nav = document.getElementById('main-nav');
       const indicator = document.getElementById('nav-indicator');
       const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let activeScrollAnimId = null;
+      let scrollTicking = false;
 
       function easeInOutQuart(t) {
         return t < 0.5
@@ -1313,7 +1317,13 @@
         return Math.min(Math.max(0, elementTop - headerHeight - 16), maxScroll);
       }
 
-      function smoothScrollToTarget(targetEl) {
+      function focusTargetSection(targetEl) {
+        if (!targetEl) return;
+        targetEl.setAttribute('tabindex', '-1');
+        targetEl.focus({ preventScroll: true });
+      }
+
+      function smoothScrollToTarget(targetEl, immediate = false) {
         if (activeScrollAnimId) {
           cancelAnimationFrame(activeScrollAnimId);
           activeScrollAnimId = null;
@@ -1321,6 +1331,12 @@
 
         const startY = window.scrollY;
         const initialDestY = targetEl ? getExactTargetY(targetEl) : 0;
+
+        if (immediate || reduceMotion) {
+          window.scrollTo(0, initialDestY);
+          return;
+        }
+
         const distance = Math.abs(initialDestY - startY);
         if (distance < 2) return;
 
@@ -1417,6 +1433,15 @@
         }
       }
 
+      function onScrollThrottled() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          updateActiveSection();
+          scrollTicking = false;
+        });
+      }
+
       document.querySelectorAll('a').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
           const href = this.getAttribute('href');
@@ -1425,28 +1450,56 @@
           e.preventDefault();
 
           if (href === '#') {
+            history.pushState(null, '', location.pathname + location.search);
             smoothScrollToTarget(null);
             navLinks.forEach(l => l.classList.remove('active'));
             indicator.style.opacity = '0';
             return;
           }
 
-          const targetEl = document.querySelector(href);
+          let targetEl = null;
+          try {
+            targetEl = document.querySelector(href);
+          } catch (err) {
+            return;
+          }
+
           if (targetEl && targetEl.style.display !== 'none') {
+            if (location.hash !== href) {
+              history.pushState(null, '', href);
+            }
             if (navLinks.includes(this)) {
               navLinks.forEach(l => l.classList.remove('active'));
               this.classList.add('active');
               moveIndicator(this);
             }
+            focusTargetSection(targetEl);
             smoothScrollToTarget(targetEl);
           }
         });
       });
 
-      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      function handleHashNavigation(immediate = false) {
+        if (!location.hash) return;
+        let targetEl = null;
+        try {
+          targetEl = document.querySelector(location.hash);
+        } catch (err) {
+          return;
+        }
+        if (targetEl && targetEl.style.display !== 'none') {
+          focusTargetSection(targetEl);
+          smoothScrollToTarget(targetEl, immediate);
+          updateActiveSection();
+        }
+      }
+
+      window.addEventListener('hashchange', () => handleHashNavigation(false));
+      window.addEventListener('scroll', onScrollThrottled, { passive: true });
       window.addEventListener('resize', updateActiveSection);
       window.addEventListener('load', updateActiveSection);
       window.refreshNavIndicator = updateActiveSection;
+      window.scrollToCurrentHash = handleHashNavigation;
     })();
   </script>
 
@@ -1457,6 +1510,7 @@
         c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
       );
       const safeUrl = u => /^https?:\/\//i.test(u) ? u : '';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       try {
         const res = await fetch('content.json', { cache: 'no-cache' });
@@ -1485,7 +1539,7 @@
             textEl.textContent = lines[0];
             bannerEl.style.display = 'block';
 
-            if (lines.length > 1) {
+            if (lines.length > 1 && !reduceMotion) {
               const rawSec = Number(data.notice.interval);
               const safeSec = (!isNaN(rawSec) && rawSec > 0)
                 ? Math.min(Math.max(rawSec, 2.5), 12)
@@ -1563,7 +1617,7 @@
                 <div class="gallery-thumbs">
                   ${imgList.map((src, i) => `
                     <button type="button" class="gallery-thumb-btn${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="檢視第 ${i + 1} 張照片">
-                      <img src="${esc(src)}" alt="" loading="lazy">
+                      <img src="${esc(src)}" alt="" width="116" height="88" loading="lazy" draggable="false">
                     </button>
                   `).join('')}
                 </div>
@@ -1577,7 +1631,7 @@
                 <div class="seasonal-item${isReversed}">
                   <div class="product-gallery" data-images="${esc(JSON.stringify(imgList))}" data-current="0">
                     <div class="gallery-main-wrap">
-                      <img src="${esc(imgList[0])}" alt="${esc(item.name || '綠州堡招牌商品')}" class="gallery-main-img" loading="lazy">
+                      <img src="${esc(imgList[0])}" alt="${esc(item.name || '綠州堡招牌商品')}" class="gallery-main-img" width="800" height="600" loading="lazy" draggable="false">
                       ${hasMulti ? `<span class="gallery-counter">1 / ${imgList.length}</span>` : ''}
                     </div>
                     ${thumbsHtml}
@@ -1609,11 +1663,15 @@
                 const total = imgs.length;
                 const targetIdx = (newIdx + total) % total;
                 gallery.dataset.current = targetIdx;
-                mainImg.style.opacity = '0.35';
-                setTimeout(() => {
+                if (reduceMotion) {
                   mainImg.src = imgs[targetIdx];
-                  mainImg.style.opacity = '1';
-                }, 110);
+                } else {
+                  mainImg.style.opacity = '0.35';
+                  setTimeout(() => {
+                    mainImg.src = imgs[targetIdx];
+                    mainImg.style.opacity = '1';
+                  }, 110);
+                }
                 if (counter) counter.textContent = `${targetIdx + 1} / ${total}`;
                 thumbBtns.forEach((btn, i) => btn.classList.toggle('active', i === targetIdx));
               }
@@ -1623,12 +1681,15 @@
               });
 
               let touchStartX = 0;
+              let touchStartY = 0;
               mainWrap.addEventListener('touchstart', e => {
                 touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
               }, { passive: true });
               mainWrap.addEventListener('touchend', e => {
                 const diffX = e.changedTouches[0].screenX - touchStartX;
-                if (Math.abs(diffX) > 36) {
+                const diffY = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(diffX) > 36 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
                   const cur = Number(gallery.dataset.current || 0);
                   switchTo(diffX < 0 ? cur + 1 : cur - 1);
                 }
@@ -1642,15 +1703,20 @@
 
           if (categories.length > 2) {
             tabsEl.style.display = 'flex';
-            tabsEl.innerHTML = categories.map(cat => `
-              <button type="button" class="category-tab${cat === currentCategory ? ' active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>
-            `).join('');
+            tabsEl.innerHTML = categories.map(cat => {
+              const isActive = cat === currentCategory;
+              return `<button type="button" class="category-tab${isActive ? ' active' : ''}" data-cat="${esc(cat)}" aria-pressed="${isActive}">${esc(cat)}</button>`;
+            }).join('');
 
             tabsEl.querySelectorAll('.category-tab').forEach(tab => {
               tab.addEventListener('click', () => {
                 currentCategory = tab.dataset.cat;
-                tabsEl.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tabsEl.querySelectorAll('.category-tab').forEach(t => {
+                  t.classList.remove('active');
+                  t.setAttribute('aria-pressed', 'false');
+                });
                 tab.classList.add('active');
+                tab.setAttribute('aria-pressed', 'true');
                 renderProducts(currentCategory);
               });
             });
@@ -1724,7 +1790,7 @@
             <details class="faq-item"${shouldOpenFirst && idx === 0 ? ' open' : ''}>
               <summary>
                 <span>${esc(item.question)}</span>
-                <span class="faq-icon">+</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
               </summary>
               <div class="faq-answer">${esc(item.answer)}</div>
             </details>
@@ -1789,10 +1855,17 @@
           if (storeImgs.length > 0) {
             const imgA = document.getElementById('cms-store-img-a');
             const imgB = document.getElementById('cms-store-img-b');
-            imgA.src = storeImgs[0];
+            if (!imgA.getAttribute('src') || imgA.getAttribute('src') !== storeImgs[0]) {
+              imgA.src = storeImgs[0];
+            }
             imgA.classList.add('is-visible');
 
-            if (storeImgs.length > 1) {
+            if (storeImgs.length > 1 && !reduceMotion) {
+              storeImgs.slice(1).forEach(src => {
+                const preloader = new Image();
+                preloader.src = src;
+              });
+
               imgB.src = storeImgs[1];
               const rawFadeSec = Number(data.store.fade_interval);
               const safeFadeSec = (!isNaN(rawFadeSec) && rawFadeSec > 0)
@@ -1907,6 +1980,9 @@
 
         if (typeof window.refreshNavIndicator === 'function') {
           window.refreshNavIndicator();
+        }
+        if (typeof window.scrollToCurrentHash === 'function') {
+          window.scrollToCurrentHash(true);
         }
       } catch (e) {
         console.warn('CMS content fallback to static HTML:', e);
