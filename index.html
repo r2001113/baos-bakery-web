@@ -1319,6 +1319,7 @@
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let activeScrollAnimId = null;
       let scrollTicking = false;
+      let lockedTargetLink = null;
 
       function easeInOutQuart(t) {
         return t < 0.5
@@ -1396,6 +1397,7 @@
 
       ['wheel', 'touchstart'].forEach(evt => {
         window.addEventListener(evt, () => {
+          lockedTargetLink = null;
           if (activeScrollAnimId) {
             cancelAnimationFrame(activeScrollAnimId);
             activeScrollAnimId = null;
@@ -1423,6 +1425,11 @@
           header.classList.add('scrolled');
         } else {
           header.classList.remove('scrolled');
+        }
+
+        if (lockedTargetLink) {
+          moveIndicator(lockedTargetLink);
+          return;
         }
 
         const headerOffset = header.getBoundingClientRect().height + 36;
@@ -1477,6 +1484,7 @@
           e.preventDefault();
 
           if (href === '#') {
+            lockedTargetLink = null;
             history.pushState(null, '', location.pathname + location.search);
             smoothScrollToTarget(null);
             navLinks.forEach(l => l.classList.remove('active'));
@@ -1496,9 +1504,12 @@
               history.pushState(null, '', href);
             }
             if (navLinks.includes(this)) {
+              lockedTargetLink = this;
               navLinks.forEach(l => l.classList.remove('active'));
               this.classList.add('active');
               moveIndicator(this);
+            } else {
+              lockedTargetLink = null;
             }
             focusTargetSection(targetEl);
             smoothScrollToTarget(targetEl);
