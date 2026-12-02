@@ -11,7 +11,8 @@
   },
   "seasonal_meta": {
     "active": true,
-    "eyebrow": "HANDCRAFTED SELECTION"
+    "eyebrow": "HANDCRAFTED SELECTION",
+    "title": "招牌商品與節慶禮盒"
   },
   "seasonal_products": [
     {
@@ -19,52 +20,58 @@
       "category": "祝壽禮塔",
       "name": "大真烤壽桃塔・疼某餅祝壽塔",
       "tag": "慶生・祝壽首選",
+      "occasion": "神明聖誕、長輩大壽",
       "price": "提供小塔／大塔客製搭配（歡迎來電或官方 LINE 洽詢）",
-      "description": "商品故事與口感介紹： 生日與祝壽，不一定只能選擇鮮奶油蛋糕。送上一座氣派喜氣的「慶生壽桃塔」，反而更有驚喜感與滿滿祝福，拍照體面，拆開還能與親友逐一分享。\n\n我們以招牌「大真烤壽桃」與「疼某餅」層層堆疊，搭配紅紙祝賀詞，將傳統祝壽文化轉化為兼具美味與儀式感的誠心獻禮——不只是好看，更是真材實料的好吃。提供小塔與大塔規格，無論長輩祝壽、生日慶賀或宮廟敬獻皆大方合宜。",
       "images": [
         "/images/shoutao-01.jpg"
-      ]
+      ],
+      "description": "商品故事與口感介紹： 生日與祝壽，不一定只能選擇鮮奶油蛋糕。送上一座氣派喜氣的「慶生壽桃塔」，反而更有驚喜感與滿滿祝福，拍照體面，拆開還能與親友逐一分享。\n\n我們以招牌「大真烤壽桃」與「疼某餅」層層堆疊，搭配紅紙祝賀詞，將傳統祝壽文化轉化為兼具美味與儀式感的誠心獻禮——不只是好看，更是真材實料的好吃。提供小塔與大塔規格，無論長輩祝壽、生日慶賀或宮廟敬獻皆大方合宜。"
     },
     {
       "visible": true,
       "category": "人氣招牌",
       "name": "疼某餅",
       "tag": "鎮店代表作、台灣百大伴手禮",
+      "occasion": "伴手禮",
       "price": "歡迎來電預訂",
-      "description": "以熟糯米粉、牛奶與天然奶油細火蒸煮\n做出軟糯細緻卻不黏牙、清酥卻不易掉屑的口感。",
       "images": [
         "/images/tengmou-cake-01.jpg",
         "/images/tengmou-cake-02.jpg",
         "/images/tengmou-cake-03.jpg"
-      ]
+      ],
+      "description": "以熟糯米粉、牛奶與天然奶油細火蒸煮\n做出軟糯細緻卻不黏牙、清酥卻不易掉屑的口感。"
     },
     {
       "visible": true,
       "category": "伴手禮盒",
       "name": "黑香蕉燒餅",
       "tag": "特色招牌",
+      "occasion": "伴手禮",
       "price": "歡迎來電預訂",
-      "description": "當黑香蕉遇上燒餅，打破傳統的驚豔美味，\n師傅特別把香蕉熟成到最香的黑香蕉狀態，\n混合糯米粉與牛奶，烤出一口就上癮的層次香氣～\n這就是能奪「高雄餅比登金賞獎」第一名的『黑香蕉燒餅』\n",
       "images": [
         "/images/banana-shaobing-01.jpg",
         "/images/banana-shaobing-02.jpg"
-      ]
+      ],
+      "description": "當黑香蕉遇上燒餅，打破傳統的驚豔美味，\n師傅特別把香蕉熟成到最香的黑香蕉狀態，\n混合糯米粉與牛奶，烤出一口就上癮的層次香氣～\n這就是能奪「高雄餅比登金賞獎」第一名的『黑香蕉燒餅』\n"
     },
     {
       "visible": true,
       "category": "節慶限定",
       "name": "歐式烤年糕",
       "tag": "節慶限定",
+      "occasion": "年節伴手禮",
       "price": "歡迎來電洽詢",
-      "description": "最棒的『年』味🧧【烤年糕】\n春節限定，歐式烤年糕 ，\n吃下一口讓您新春好運通通來❤️\n歲末新春，尾牙、團聚、送禮，\n人人有禮，開心伴手。\n\n🧡傳統年糕結合蛋糕配方、烘焙技法\n🧡免炊、蒸、炸！ 常溫切片即可食用\n🧡圓熟糯米粉、雞蛋、牛奶、發酵奶油\n🧡 Q軟口感帶出糯米粉香及爽口濃郁奶香",
       "images": [
         "/images/baked-niangao-01.jpg",
         "/images/baked-niangao-02.jpg"
-      ]
+      ],
+      "description": "最棒的『年』味🧧【烤年糕】\n春節限定，歐式烤年糕 ，\n吃下一口讓您新春好運通通來❤️\n歲末新春，尾牙、團聚、送禮，\n人人有禮，開心伴手。\n\n🧡傳統年糕結合蛋糕配方、烘焙技法\n🧡免炊、蒸、炸！ 常溫切片即可食用\n🧡圓熟糯米粉、雞蛋、牛奶、發酵奶油\n🧡 Q軟口感帶出糯米粉香及爽口濃郁奶香"
     }
   ],
   "reviews_meta": {
-    "active": true
+    "active": true,
+    "eyebrow": "VOICE OF GUESTS",
+    "title": "來自顧客的真實回饋"
   },
   "reviews": [
     {
@@ -123,6 +130,13 @@
   ],
   "store": {
     "name": "本店",
+    "subtitle": "溫潤木質空間・誠心款待每一位來客",
+    "image": [
+      "/images/store-01.jpg",
+      "/images/store-02.jpg",
+      "/images/store-03.jpg"
+    ],
+    "fade_interval": 6,
     "description": "扎根三民區建興路三十餘載，獲選台灣百大伴手禮肯定，堅持原料貨真價實，讓每一位顧客買得安心。",
     "highlights": [
       {
@@ -138,12 +152,6 @@
         "text": "成分單純無添加,全家安心品嚐"
       }
     ],
-    "image": [
-      "/images/store-01.jpg",
-      "/images/store-02.jpg",
-      "/images/store-03.jpg"
-    ],
-    "fade_interval": 6,
     "phone": "07-390-3876",
     "hours": "週一至週日 09:30 - 22:30",
     "address": "高雄市三民區寶中里建興路195號",
@@ -151,6 +159,7 @@
     "line_label": "大真烤壽桃官方 LINE（@kg123）"
   },
   "press_meta": {
+    "eyebrow": "NEWS & PRESS",
     "title": "品牌動態與媒體報導"
   },
   "press_items": [
