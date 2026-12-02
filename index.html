@@ -13,11 +13,14 @@
   <link rel="preload" href="content.json" as="fetch" crossorigin>
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="綠州堡烘焙 BAOS BAKERY">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="綠州堡烘焙｜疼某餅・大真烤壽桃・1999創立高雄老字號">
   <meta property="og:description" content="創立於1999年，用心做好餅是綠州堡最大的堅持。代表作「疼某餅」軟糯不黏牙、清酥不掉屑，把這份溫柔送給心裡重要的人。">
   <meta property="og:url" content="https://www.baos-bakery.com.tw/">
   <meta property="og:image" content="https://www.baos-bakery.com.tw/images/tengmou-cake.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="1000">
 
   <!-- Google 在地商家結構化資料（LocalBusiness / Bakery Schema，支援自動同步 Pages CMS） -->
   <script type="application/ld+json" id="bakery-schema">
@@ -48,8 +51,8 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 22.6468,
-      "longitude": 120.3245
+      "latitude": 22.643803,
+      "longitude": 120.325857
     },
     "openingHoursSpecification": [
       {
@@ -98,6 +101,8 @@
     }
     img {
       -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
     a:focus-visible,
     button:focus-visible,
@@ -1234,14 +1239,29 @@
       <div class="reviews-grid" id="cms-reviews-list"></div>
     </section>
 
-    <!-- 後台控制：常見訂購問答 FAQ -->
+    <!-- 後台控制：常見訂購問答 FAQ（含靜態核心問答供搜尋引擎索引，載入 CMS 後自動同步完整清單） -->
     <section id="faq">
       <div class="faq-wrap">
         <div class="faq-header">
           <span class="section-eyebrow">ORDERING & CARE</span>
           <h2 id="cms-faq-title">常見訂購與保存問答</h2>
         </div>
-        <div id="cms-faq-list"></div>
+        <div id="cms-faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>大真烤壽桃與疼某餅需要冷藏嗎？怎麼保存與回烤？</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">皆可常溫保存，免蒸熱、免冷凍解凍，拆封即可品嚐。請置於陰涼乾燥處避免陽光直射，並於包裝標示之賞味期限內食用完畢；若喜歡溫熱酥香口感，可用烤箱以 150°C 預熱後回烤約 2～3 分鐘。</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>長輩祝壽、神明聖誕或節慶送禮，需要提前多久預訂？</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">平日門市每日皆有新鮮現烤出爐，歡迎直接到店選購；若遇農曆初一十五、神明聖誕、中秋及春節等大節慶，或需大量客製祝壽禮盒，建議提前 3～7 天來電（07-390-3876）或透過官方 LINE（@kg123）預約保留。</div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -1281,6 +1301,13 @@
   <footer>
     <p>&copy; 1999–2026 綠州堡烘焙 / 大真烤壽桃. All Rights Reserved.</p>
   </footer>
+
+  <!-- 圖片右鍵保護（不影響文字反白與複製） -->
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+  </script>
 
   <!-- 導覽列滾動監聽與阻尼捲動引擎 -->
   <script>
@@ -1798,6 +1825,9 @@
           document.getElementById('faq').style.display = 'block';
           document.getElementById('nav-faq').style.display = 'inline-block';
 
+          const oldFaqSchema = document.getElementById('faq-schema');
+          if (oldFaqSchema) oldFaqSchema.remove();
+
           const faqSchema = {
             "@context": "https://schema.org",
             "@type": "FAQPage",
@@ -1811,6 +1841,7 @@
             }))
           };
           const scriptEl = document.createElement('script');
+          scriptEl.id = 'faq-schema';
           scriptEl.type = 'application/ld+json';
           scriptEl.textContent = JSON.stringify(faqSchema);
           document.head.appendChild(scriptEl);
@@ -1931,6 +1962,8 @@
                 const streetMatch = addrText.match(/區(?:[^市區鄉鎮里]+里)?(.+)$/);
                 if (streetMatch && streetMatch[1]) {
                   schemaData.address.streetAddress = streetMatch[1].trim();
+                } else if (!addrText.includes('市') && !addrText.includes('縣')) {
+                  schemaData.address.streetAddress = addrText;
                 }
               }
               if (data.store.hours) {
