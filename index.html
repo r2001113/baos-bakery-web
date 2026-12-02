@@ -1453,6 +1453,11 @@
   <!-- 自動讀取 Pages CMS 後台產生的 content.json 資料 -->
   <script>
     (async function loadCmsContent() {
+      const esc = s => String(s ?? '').replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+      );
+      const safeUrl = u => /^https?:\/\//i.test(u) ? u : '';
+
       try {
         const res = await fetch('content.json', { cache: 'no-cache' });
         if (!res.ok) return;
@@ -1558,34 +1563,34 @@
                 <div class="gallery-thumbs">
                   ${imgList.map((src, i) => `
                     <button type="button" class="gallery-thumb-btn${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="檢視第 ${i + 1} 張照片">
-                      <img src="${src}" alt="" loading="lazy">
+                      <img src="${esc(src)}" alt="" loading="lazy">
                     </button>
                   `).join('')}
                 </div>
               ` : '';
 
               const occasionHtml = item.occasion && item.occasion.trim() !== ''
-                ? `<div class="seasonal-occasion">適合場合｜<span>${item.occasion.trim()}</span></div>`
+                ? `<div class="seasonal-occasion">適合場合｜<span>${esc(item.occasion.trim())}</span></div>`
                 : '';
 
               return `
                 <div class="seasonal-item${isReversed}">
-                  <div class="product-gallery" data-images='${JSON.stringify(imgList)}' data-current="0">
+                  <div class="product-gallery" data-images="${esc(JSON.stringify(imgList))}" data-current="0">
                     <div class="gallery-main-wrap">
-                      <img src="${imgList[0]}" alt="${item.name || '綠州堡招牌商品'}" class="gallery-main-img" loading="lazy">
+                      <img src="${esc(imgList[0])}" alt="${esc(item.name || '綠州堡招牌商品')}" class="gallery-main-img" loading="lazy">
                       ${hasMulti ? `<span class="gallery-counter">1 / ${imgList.length}</span>` : ''}
                     </div>
                     ${thumbsHtml}
                   </div>
                   <div class="seasonal-info">
                     <div class="seasonal-meta-row">
-                      <span class="seasonal-cat-badge">${catName}</span>
-                      ${item.tag && item.tag.trim() !== '' ? `<span class="seasonal-tag">${item.tag}</span>` : ''}
+                      <span class="seasonal-cat-badge">${esc(catName)}</span>
+                      ${item.tag && item.tag.trim() !== '' ? `<span class="seasonal-tag">${esc(item.tag)}</span>` : ''}
                     </div>
-                    <h3>${item.name || ''}</h3>
+                    <h3>${esc(item.name || '')}</h3>
                     ${occasionHtml}
-                    ${item.price && item.price.trim() !== '' ? `<div class="seasonal-price">${item.price}</div>` : ''}
-                    <p>${item.description || ''}</p>
+                    ${item.price && item.price.trim() !== '' ? `<div class="seasonal-price">${esc(item.price)}</div>` : ''}
+                    <p>${esc(item.description || '')}</p>
                   </div>
                 </div>
               `;
@@ -1638,7 +1643,7 @@
           if (categories.length > 2) {
             tabsEl.style.display = 'flex';
             tabsEl.innerHTML = categories.map(cat => `
-              <button type="button" class="category-tab${cat === currentCategory ? ' active' : ''}" data-cat="${cat}">${cat}</button>
+              <button type="button" class="category-tab${cat === currentCategory ? ' active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>
             `).join('');
 
             tabsEl.querySelectorAll('.category-tab').forEach(tab => {
@@ -1690,11 +1695,11 @@
 
             return `
               <article class="review-quote-item">
-                <p class="review-quote-text">「${rawQuote}」</p>
+                <p class="review-quote-text">「${esc(rawQuote)}」</p>
                 ${(authorText || tagText) ? `
                   <div class="review-quote-meta">
-                    ${authorText ? `<strong>— ${authorText}</strong>` : ''}
-                    ${tagText ? `<span class="review-quote-tag">${tagText}</span>` : ''}
+                    ${authorText ? `<strong>— ${esc(authorText)}</strong>` : ''}
+                    ${tagText ? `<span class="review-quote-tag">${esc(tagText)}</span>` : ''}
                   </div>
                 ` : ''}
               </article>
@@ -1718,10 +1723,10 @@
           faqListEl.innerHTML = visibleFaqs.map((item, idx) => `
             <details class="faq-item"${shouldOpenFirst && idx === 0 ? ' open' : ''}>
               <summary>
-                <span>${item.question}</span>
+                <span>${esc(item.question)}</span>
                 <span class="faq-icon">+</span>
               </summary>
-              <div class="faq-answer">${item.answer}</div>
+              <div class="faq-answer">${esc(item.answer)}</div>
             </details>
           `).join('');
           document.getElementById('faq').style.display = 'block';
@@ -1757,7 +1762,7 @@
             const validHighlights = data.store.highlights.filter(h => h && (h.title || h.text));
             if (validHighlights.length > 0) {
               document.getElementById('cms-store-pillars').innerHTML = validHighlights.map(h => `
-                <li><strong>${h.title || ''}</strong><span>${h.text || ''}</span></li>
+                <li><strong>${esc(h.title || '')}</strong><span>${esc(h.text || '')}</span></li>
               `).join('');
             }
           }
@@ -1888,11 +1893,11 @@
             pressListEl.innerHTML = validPress.map(item => {
               const labelText = item.label.trim();
               const titleText = item.title.trim();
-              const urlText = item.url ? item.url.trim() : '';
+              const urlText = safeUrl(item.url ? item.url.trim() : '');
               const contentHtml = urlText !== ''
-                ? `<a href="${urlText}" target="_blank" rel="noopener">${titleText}<span class="ext-arrow" aria-hidden="true">↗</span></a>`
-                : titleText;
-              return `<li><strong>${labelText}</strong><span>${contentHtml}</span></li>`;
+                ? `<a href="${esc(urlText)}" target="_blank" rel="noopener">${esc(titleText)}<span class="ext-arrow" aria-hidden="true">↗</span></a>`
+                : esc(titleText);
+              return `<li><strong>${esc(labelText)}</strong><span>${contentHtml}</span></li>`;
             }).join('');
           } else if (data.press_items.length > 0) {
             document.getElementById('cms-press-block').style.display = 'none';
