@@ -597,7 +597,7 @@
       white-space: pre-wrap;
     }
 
-    /* 全品項規格一覽表（極簡無框感水平細線，手機支援滑動不爆版） */
+    /* 全品項規格一覽表（電腦版固定比例防斷行，手機版自動轉直式卡片無拉霸） */
     .spec-table-wrap {
       margin-top: 3.75rem;
       padding-top: 2.75rem;
@@ -617,15 +617,10 @@
       font-weight: 300;
       color: var(--text-muted);
     }
-    .spec-table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
     .spec-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
+      table-layout: fixed;
       text-align: left;
       font-size: 0.9rem;
     }
@@ -649,10 +644,67 @@
     .spec-table td:first-child {
       font-weight: 500;
       color: var(--primary);
-      white-space: nowrap;
     }
     .spec-table tbody tr:last-child td {
       border-bottom: none;
+    }
+    /* 電腦版黃金欄寬比例（解決孤字斷行） */
+    .spec-table th:nth-child(1), .spec-table td:nth-child(1) { width: 17%; }
+    .spec-table th:nth-child(2), .spec-table td:nth-child(2) { width: 31%; }
+    .spec-table th:nth-child(3), .spec-table td:nth-child(3) { width: 16%; }
+    .spec-table th:nth-child(4), .spec-table td:nth-child(4) { width: 21%; }
+    .spec-table th:nth-child(5), .spec-table td:nth-child(5) { width: 15%; white-space: nowrap; }
+
+    /* 手機版自動轉為無橫向捲軸的直式卡片 */
+    @media (max-width: 768px) {
+      .spec-table, .spec-table tbody, .spec-table tr, .spec-table td {
+        display: block;
+        width: 100%;
+      }
+      .spec-table thead {
+        display: none;
+      }
+      .spec-table tr {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.95rem 1.05rem;
+        margin-bottom: 0.95rem;
+      }
+      .spec-table tr:last-child {
+        margin-bottom: 0;
+      }
+      .spec-table td {
+        width: 100% !important;
+        padding: 0.45rem 0;
+        border-bottom: 1px dashed rgba(230, 218, 203, 0.9);
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        font-size: 0.88rem;
+        white-space: normal !important;
+      }
+      .spec-table td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .spec-table td:first-child {
+        display: block;
+        font-family: "Noto Serif TC", "Songti TC", serif;
+        font-size: 1.05rem;
+        padding-top: 0;
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.25rem;
+        border-bottom: 1.5px solid var(--accent);
+      }
+      .spec-table td:not(:first-child)::before {
+        content: attr(data-label);
+        font-weight: 500;
+        color: var(--primary);
+        min-width: 4.5em;
+        flex-shrink: 0;
+        font-size: 0.84rem;
+      }
     }
 
     /* 品牌傳承與本店空間（大標與故事內文統一置中對稱排版 ＋ 自動視覺平衡換行） */
@@ -1237,48 +1289,47 @@
           <h3>全品項規格一覽</h3>
           <p class="spec-table-note">全站商品價格請以門市現場或來電報價為準，歡迎來電 07-390-3876 或官方 LINE（@kg123）洽詢預訂。</p>
         </div>
-        <div class="spec-table-scroll">
-          <table class="spec-table" aria-label="綠州堡烘焙全品項規格一覽">
-            <thead>
-              <tr>
-                <th scope="col">品項名稱</th>
-                <th scope="col">規格／口味</th>
-                <th scope="col">素別</th>
-                <th scope="col">保存期限（未拆封）</th>
-                <th scope="col">預訂建議</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>大真烤壽桃塔<br><span style="font-size: 0.78rem; font-weight: 300; color: var(--text-muted);">慶生・祝壽禮塔</span></td>
-                <td>18 顆（紅豆、綠豆各半）／另有大塔客製</td>
-                <td>奶蛋素</td>
-                <td>常溫 4 日</td>
-                <td>3～5 天前預約</td>
-              </tr>
-              <tr>
-                <td>疼某餅</td>
-                <td>12 入精美禮盒／門市單顆零售（單一經典原味）</td>
-                <td>奶素</td>
-                <td>常溫 9 天／冷藏 15 天</td>
-                <td>企業大量 1 週前</td>
-              </tr>
-              <tr>
-                <td>歐式烤年糕</td>
-                <td>春節限定常溫禮盒（免蒸免炸）／洽詢門市</td>
-                <td>依包裝標示／洽詢門市</td>
-                <td>常溫 5 天／冷藏 14 天／冷凍 60 天</td>
-                <td>歡迎來電預訂</td>
-              </tr>
-              <tr>
-                <td>黑香蕉燒餅</td>
-                <td>金賞獎特色招牌／洽詢門市</td>
-                <td>依包裝標示／洽詢門市</td>
-                <td>依包裝標示／洽詢門市</td>
-                <td>歡迎來電預訂</td>
-              </tr>
-            </tbody>
-          </table>
+        <table class="spec-table" aria-label="綠州堡烘焙全品項規格一覽">
+          <thead>
+            <tr>
+              <th scope="col">品項名稱</th>
+              <th scope="col">規格／口味</th>
+              <th scope="col">素別</th>
+              <th scope="col">保存期限（未拆封）</th>
+              <th scope="col">預訂建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>大真烤壽桃塔<br><span style="font-size: 0.78rem; font-weight: 300; color: var(--text-muted);">慶生・祝壽禮塔</span></td>
+              <td data-label="規格／口味">18 顆（紅豆、綠豆各半）／另有大塔客製</td>
+              <td data-label="素別">奶蛋素</td>
+              <td data-label="保存期限">常溫 4 日</td>
+              <td data-label="預訂建議">3～5 天前預約</td>
+            </tr>
+            <tr>
+              <td>疼某餅</td>
+              <td data-label="規格／口味">12 入精美禮盒／門市單顆零售<br>（單一經典原味）</td>
+              <td data-label="素別">奶素</td>
+              <td data-label="保存期限">常溫 9 天／冷藏 15 天</td>
+              <td data-label="預訂建議">企業大量 1 週前</td>
+            </tr>
+            <tr>
+              <td>歐式烤年糕</td>
+              <td data-label="規格／口味">春節限定常溫禮盒（免蒸免炸）<br>詳情洽詢門市</td>
+              <td data-label="素別">依包裝標示／洽詢門市</td>
+              <td data-label="保存期限">常溫 5 天／冷藏 14 天<br>冷凍 60 天</td>
+              <td data-label="預訂建議">歡迎來電預訂</td>
+            </tr>
+            <tr>
+              <td>黑香蕉燒餅</td>
+              <td data-label="規格／口味">金賞獎特色招牌／洽詢門市</td>
+              <td data-label="素別">依包裝標示／洽詢門市</td>
+              <td data-label="保存期限">依包裝標示／洽詢門市</td>
+              <td data-label="預訂建議">歡迎來電預訂</td>
+            </tr>
+          </tbody>
+        </table>
         </div>
       </div>
     </section>
