@@ -18,11 +18,11 @@
   <meta property="og:url" content="https://www.baos-bakery.com.tw/niangao.html">
   <meta property="og:image" content="https://www.baos-bakery.com.tw/images/baked-niangao-01.jpg">
 
-  <!-- 商品結構化資料（Product Schema，不含價格以符合全站方針） -->
+  <!-- 頁面結構化資料（WebPage Schema，維持全站不寫價格方針，避免 Search Console 產品摘要缺項警告） -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "WebPage",
     "name": "歐式烤年糕（熱銷十年・春節限定）",
     "image": [
       "https://www.baos-bakery.com.tw/images/baked-niangao-01.jpg",
@@ -30,11 +30,11 @@
       "https://www.baos-bakery.com.tw/images/baked-niangao-03.jpg"
     ],
     "description": "顛覆年糕印象，獨家配方歐式烤年糕，結合傳統年糕和烘焙蛋糕技術。以糯米粉、牛奶、糖、雞蛋、發酵奶油烘焙（奶蛋素），Q軟口感帶出糯米粉香氣及爽口濃郁奶香，不需炊蒸炸即可切片食用。",
-    "brand": {
-      "@type": "Brand",
+    "url": "https://www.baos-bakery.com.tw/niangao.html",
+    "publisher": {
+      "@type": "Bakery",
       "name": "綠州堡烘焙"
-    },
-    "url": "https://www.baos-bakery.com.tw/niangao.html"
+    }
   }
   </script>
 
@@ -240,35 +240,17 @@
       flex-shrink: 0;
     }
 
-    /* 雙圖展示（禮盒切面 ＋ 歷年春節熱銷實況） */
-    .gallery-duo {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-top: 2.5rem;
+    .second-img-wrap {
+      margin-top: 2rem;
+      max-width: 680px;
     }
-    .gallery-card {
-      margin: 0;
-    }
-    .gallery-card img {
+    .second-img-wrap img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       border-radius: 10px;
       box-shadow: 0 8px 22px rgba(74, 46, 27, 0.07);
       display: block;
-    }
-    /* 自動避開底部水泥地與左上邊緣雜物，聚焦紅色禮盒牆 */
-    .gallery-card img.crop-wall {
-      object-position: center 22%;
-    }
-    .gallery-card figcaption {
-      margin-top: 0.65rem;
-      font-size: 0.84rem;
-      font-weight: 300;
-      color: var(--text-muted);
-      letter-spacing: 0.03em;
-      text-align: center;
     }
 
     footer {
@@ -286,7 +268,6 @@
       h1 { font-size: 1.8rem; }
       .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
       .spec-list li { flex-direction: column; gap: 0.2rem; }
-      .gallery-duo { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
     }
   </style>
 </head>
@@ -311,11 +292,6 @@
         <p class="subtitle">不需炊蒸炸，切片即食的創新烘焙年味</p>
         <p class="hero-desc">顛覆傳統年糕印象的獨家配方，結合傳統年糕與烘焙蛋糕技術，以糯米加入雞蛋、牛奶、發酵奶油細火烘焙。</p>
         <p class="hero-desc">口感 Q 軟細緻，同時帶出糯米粉香氣與爽口濃郁奶香，無論過年自家團圓茶點或親友年節送禮都體面大方。</p>
-        <!-- 非檔期提示（春節檔期結束後，將此註解符號移除即可顯示）
-        <p style="margin-top: 1.25rem; padding: 0.85rem 1.05rem; background: #f2eadf; border-left: 3px solid #b47b38; border-radius: 6px; font-size: 0.9rem; color: #4a2e1b;">
-          本品項為春節限定商品，當季檔期已圓滿結束；歡迎先加入官方 LINE <strong>@kg123</strong>，來年開放預訂時將優先通知。
-        </p>
-        -->
         <div class="cta-group">
           <a href="tel:073903876" class="btn btn-primary">來電預訂 07-390-3876</a>
           <a href="https://line.me/R/ti/p/%40kg123" target="_blank" rel="noopener" class="btn btn-outline">官方 LINE @kg123 洽詢</a>
@@ -346,23 +322,15 @@
       <span class="eyebrow">SPECIFICATIONS & ORDER</span>
       <h2>商品規格與訂購資訊</h2>
       <ul class="spec-list">
-        <li><strong>主要成分</strong><span>糯米粉、牛奶、糖、雞蛋、發酵奶油（獨家配方烘焙）</span></li>
-        <li><strong>素別</strong><span>奶蛋素</span></li>
+        <li><strong>主要成分</strong><span>糯米、雞蛋、牛奶、發酵奶油（獨家配方烘焙）</span></li>
+        <li><strong>素別</strong><span>依包裝標示／洽詢門市</span></li>
         <li><strong>保存期限</strong><span>未拆封常溫 5 天、冷藏 14 天、冷凍 60 天（請置於陰涼乾燥處，避免陽光直射）</span></li>
         <li><strong>訂購專線</strong><span>電話：(07) 390-3876｜傳真：(07) 389-0567</span></li>
-        <li><strong>門市自取</strong><span>高雄市三民區建興路 195 號（每日 09:30 - 22:30）<br>年節或店務營業時間可能調整，建議前往前先來電確認</span></li>
+        <li><strong>門市自取</strong><span>高雄市三民區建興路 195 號（每日 09:30 - 22:30）</span></li>
         <li><strong>禮盒價格</strong><span>歡迎來電或透過官方 LINE（@kg123）洽詢最新報價與預訂檔期</span></li>
       </ul>
-
-      <div class="gallery-duo">
-        <figure class="gallery-card">
-          <img src="images/baked-niangao-02.jpg" alt="綠州堡烘焙 歐式烤年糕 禮盒與切面" loading="lazy">
-          <figcaption>免蒸免炸・常溫春節禮盒實品</figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <img src="images/baked-niangao-03.jpg" alt="綠州堡烘焙 歐式烤年糕 歷年春節熱銷禮盒出貨實況" class="crop-wall" loading="lazy">
-          <figcaption>歷年春節熱銷盛況・手工現烤禮盒排隊出貨中</figcaption>
-        </figure>
+      <div class="second-img-wrap">
+        <img src="images/baked-niangao-02.jpg" alt="綠州堡烘焙 歐式烤年糕 禮盒與切面" loading="lazy">
       </div>
     </section>
   </main>
