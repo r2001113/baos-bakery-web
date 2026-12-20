@@ -253,6 +253,62 @@
       display: block;
     }
 
+    /* 延伸閱讀 / 互相導流推薦卡片 */
+    .recommend-section {
+      border-bottom: none;
+      padding-top: 2rem;
+    }
+    .recommend-section h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .recommend-card {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .recommend-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(74, 46, 27, 0.08);
+    }
+    .recommend-card img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .recommend-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.05em;
+    }
+    .recommend-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+    .recommend-link {
+      font-size: 0.88rem;
+      color: var(--accent-hover);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .recommend-card:hover .recommend-link {
+      color: var(--primary);
+    }
+
     footer {
       text-align: center;
       padding: 2.25rem 5%;
@@ -268,6 +324,17 @@
       h1 { font-size: 1.8rem; }
       .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
       .spec-list li { flex-direction: column; gap: 0.2rem; }
+      .recommend-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .recommend-card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+      }
     }
   </style>
 </head>
@@ -333,15 +400,16 @@
         <img src="images/baked-niangao-02.jpg" alt="綠州堡烘焙 歐式烤年糕 禮盒與切面" loading="lazy">
       </div>
     </section>
-  <section class="detail-section" style="border-bottom: none; padding-top: 2rem;">
+
+    <section class="detail-section recommend-section">
       <span class="eyebrow">ALSO RECOMMENDED</span>
-      <h2 style="font-size: 1.35rem; margin-bottom: 1.25rem;">鎮店招牌推薦</h2>
-      <a href="tengmou.html" style="display: flex; align-items: center; gap: 1.5rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-decoration: none; color: inherit; transition: border-color 0.2s;">
-        <img src="images/tengmou-cake-04.jpg" alt="疼某餅" style="width: 110px; height: 110px; object-fit: cover; border-radius: 8px; flex-shrink: 0;">
+      <h2>鎮店招牌推薦</h2>
+      <a href="tengmou.html" class="recommend-card">
+        <img src="images/tengmou-cake-04.jpg" alt="疼某餅" loading="lazy">
         <div>
-          <h3 style="font-size: 1.15rem; color: var(--primary); margin-bottom: 0.35rem; letter-spacing: 0.05em;">疼某餅（台灣餅獲獎代表作）</h3>
-          <p style="font-size: 0.9rem; font-weight: 300; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.5rem;">獨家販售 20 餘年，糯米粉拌牛奶軟糯不黏牙、清酥不易掉屑（奶素）。</p>
-          <span style="font-size: 0.88rem; color: var(--accent-hover); font-weight: 500; letter-spacing: 0.05em;">查看商品介紹 &rarr;</span>
+          <h3>疼某餅（台灣餅獲獎代表作）</h3>
+          <p>獨家販售 20 餘年，糯米粉拌牛奶軟糯不黏牙、清酥不易掉屑（奶素）。</p>
+          <span class="recommend-link">查看商品介紹 &rarr;</span>
         </div>
       </a>
     </section>
