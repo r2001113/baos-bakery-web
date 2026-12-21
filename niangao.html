@@ -14,7 +14,7 @@
   <meta property="og:type" content="product">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="歐式烤年糕｜熱銷十年・春節限定｜綠州堡烘焙">
-  <meta property="og:description" content="顛覆年糕印象的獨家配方，結合傳統年糕與烘焙蛋糕技術，不需炊蒸炸即可切片食用。春節限定常溫禮盒，歡迎來電預訂。">
+  <meta property="og:description" content="顛覆年糕印象的獨家配方，結合傳統年糕與烘焙蛋糕技術，不需炊蒸炸即可切片食用。春節限定常溫禮盒，非年節大量訂購亦歡迎洽詢。">
   <meta property="og:url" content="https://www.baos-bakery.com.tw/niangao.html">
   <meta property="og:image" content="https://www.baos-bakery.com.tw/images/baked-niangao-01.jpg">
 
@@ -253,7 +253,7 @@
       display: block;
     }
 
-    /* 延伸閱讀 / 互相導流推薦卡片 */
+    /* 延伸閱讀 / 互相導流推薦卡片（雙卡並排） */
     .recommend-section {
       border-bottom: none;
       padding-top: 2rem;
@@ -262,10 +262,15 @@
       font-size: 1.35rem;
       margin-bottom: 1.25rem;
     }
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
     .recommend-card {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -280,27 +285,27 @@
       box-shadow: 0 10px 24px rgba(74, 46, 27, 0.08);
     }
     .recommend-card img {
-      width: 110px;
-      height: 110px;
+      width: 100px;
+      height: 100px;
       object-fit: cover;
       border-radius: 8px;
       flex-shrink: 0;
     }
     .recommend-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--primary);
       margin-bottom: 0.35rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
     .recommend-card p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 300;
       color: var(--text-muted);
       line-height: 1.6;
       margin-bottom: 0.5rem;
     }
     .recommend-link {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--accent-hover);
       font-weight: 500;
       letter-spacing: 0.05em;
@@ -324,6 +329,7 @@
       h1 { font-size: 1.8rem; }
       .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
       .spec-list li { flex-direction: column; gap: 0.2rem; }
+      .recommend-grid { grid-template-columns: 1fr; }
       .recommend-card {
         flex-direction: column;
         align-items: flex-start;
@@ -379,8 +385,8 @@
           <p>結合傳統年糕的 Q 彈與烘焙蛋糕的鬆香，嚴選糯米粉、牛奶、糖、雞蛋與發酵奶油比例，爽口不甜膩。</p>
         </div>
         <div class="feature-card">
-          <h3>熱銷十年・春節限定</h3>
-          <p>綠州堡每逢農曆春節最受矚目的招牌禮盒，數量有限、年節前夕常提早額滿，建議提前預訂。</p>
+          <h3>春節限定・大單可談</h3>
+          <p>綠州堡每逢農曆春節最受矚目的招牌禮盒，年節前夕常提早額滿。非年節期間若有大量訂購或企業團購需求，亦歡迎來電洽詢。</p>
         </div>
       </div>
     </section>
@@ -392,6 +398,7 @@
         <li><strong>主要成分</strong><span>糯米粉、牛奶、糖、雞蛋、發酵奶油（獨家配方烘焙）</span></li>
         <li><strong>素別</strong><span>奶蛋素</span></li>
         <li><strong>保存期限</strong><span>未拆封常溫 5 天、冷藏 14 天、冷凍 60 天（請置於陰涼乾燥處，避免陽光直射）</span></li>
+        <li><strong>檔期說明</strong><span>農曆春節限定販售；非年節期間如有大量訂購／企業團購需求，歡迎來電或官方 LINE 洽詢</span></li>
         <li><strong>訂購專線</strong><span>電話：(07) 390-3876｜傳真：(07) 389-0567</span></li>
         <li><strong>門市自取</strong><span>高雄市三民區建興路 195 號（每日 09:30 - 22:30）</span></li>
         <li><strong>禮盒價格</strong><span>歡迎來電或透過官方 LINE（@kg123）洽詢最新報價與預訂檔期</span></li>
@@ -403,15 +410,25 @@
 
     <section class="detail-section recommend-section">
       <span class="eyebrow">ALSO RECOMMENDED</span>
-      <h2>鎮店招牌推薦</h2>
-      <a href="tengmou.html" class="recommend-card">
-        <img src="images/tengmou-cake-04.jpg" alt="疼某餅" loading="lazy">
-        <div>
-          <h3>疼某餅（台灣餅獲獎代表作）</h3>
-          <p>獨家販售 20 餘年，糯米粉拌牛奶軟糯不黏牙、清酥不易掉屑（奶素）。</p>
-          <span class="recommend-link">查看商品介紹 &rarr;</span>
-        </div>
-      </a>
+      <h2>更多招牌推薦</h2>
+      <div class="recommend-grid">
+        <a href="tengmou.html" class="recommend-card">
+          <img src="images/tengmou-cake-04.jpg" alt="疼某餅" loading="lazy">
+          <div>
+            <h3>疼某餅（台灣餅獲獎）</h3>
+            <p>獨家販售 20 餘年，糯米粉拌牛奶軟糯不黏牙、清酥不易掉屑（奶素）。</p>
+            <span class="recommend-link">查看商品介紹 &rarr;</span>
+          </div>
+        </a>
+        <a href="shoutao.html" class="recommend-card">
+          <img src="images/shoutao.webp" alt="大真烤壽桃" loading="lazy">
+          <div>
+            <h3>大真烤壽桃（不噴色素）</h3>
+            <p>傳承父母之名與獲獎手藝，牛奶雞蛋烘焙自然金黃，退冰即食免加熱。</p>
+            <span class="recommend-link">查看商品介紹 &rarr;</span>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
 
