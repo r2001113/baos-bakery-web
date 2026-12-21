@@ -111,7 +111,7 @@
       font-weight: 400;
     }
 
-    /* 頂部極簡導覽列（支援滾動時浮現微陰影與電腦版置頂鎖定） */
+    /* 頂部極簡導覽列 */
     header {
       width: 100%;
       border-bottom: 1px solid rgba(230, 218, 203, 0.7);
@@ -170,7 +170,6 @@
       font-weight: 500;
     }
 
-    /* 導覽列阻尼緩衝滑動底線指示器 */
     .nav-indicator {
       position: absolute;
       bottom: 0;
@@ -188,7 +187,6 @@
         opacity 0.28s ease;
     }
 
-    /* 最新公告橫幅（暖金呼吸圓點 ＋ 單則靜態 / 多則垂直優雅淡入輪播） */
     .notice-banner {
       display: none;
       background: var(--surface-alt);
@@ -257,7 +255,6 @@
     }
     section:last-of-type { border-bottom: none; }
 
-    /* 第一視覺：首屏留白封面 */
     #hero {
       text-align: center;
       padding: 6.5rem 0 5.5rem;
@@ -313,7 +310,6 @@
       margin-top: 0.6rem;
     }
 
-    /* 區塊小標 */
     .section-eyebrow {
       font-size: 0.8rem;
       color: var(--accent);
@@ -322,7 +318,6 @@
       display: block;
     }
 
-    /* 雙核心招牌商品：鎮店代表作「疼某餅」與經典手作「大真烤壽桃」 */
     .signature-layout {
       display: grid;
       grid-template-columns: 1fr 1.1fr;
@@ -409,7 +404,30 @@
       left: 0;
     }
 
-    /* 招牌商品與節慶禮盒（分類篩選 ＋ 1～3張多圖畫廊 ＋ 電腦左右交錯 ＋ 明確分隔線） */
+    /* 首頁主角區導流獨立頁按鈕（UI/UX 視覺焦點） */
+    .detail-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.6rem;
+      padding: 0.62rem 1.35rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      background: transparent;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .detail-cta:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #faf6f0;
+      transform: translateY(-1px);
+    }
+
     #seasonal {
       display: none;
     }
@@ -446,9 +464,7 @@
       cursor: pointer;
       transition: color 0.25s, border-color 0.25s;
     }
-    .category-tab:hover {
-      color: var(--primary);
-    }
+    .category-tab:hover { color: var(--primary); }
     .category-tab.active {
       color: var(--primary);
       font-weight: 500;
@@ -475,17 +491,10 @@
     .seasonal-item.is-reversed {
       grid-template-columns: 1.1fr 1fr;
     }
-    .seasonal-item.is-reversed .product-gallery {
-      order: 2;
-    }
-    .seasonal-item.is-reversed .seasonal-info {
-      order: 1;
-    }
+    .seasonal-item.is-reversed .product-gallery { order: 2; }
+    .seasonal-item.is-reversed .seasonal-info { order: 1; }
 
-    /* 多圖畫廊容器 */
-    .product-gallery {
-      width: 100%;
-    }
+    .product-gallery { width: 100%; }
     .gallery-main-wrap {
       position: relative;
       width: 100%;
@@ -532,9 +541,7 @@
       opacity: 0.6;
       transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
     }
-    .gallery-thumb-btn:hover {
-      opacity: 0.9;
-    }
+    .gallery-thumb-btn:hover { opacity: 0.9; }
     .gallery-thumb-btn.active {
       opacity: 1;
       border-color: var(--accent);
@@ -597,7 +604,6 @@
       white-space: pre-wrap;
     }
 
-    /* 全品項規格一覽表（電腦版固定比例防斷行，手機版自動轉直式卡片無拉霸） */
     .spec-table-wrap {
       margin-top: 3.75rem;
       padding-top: 2.75rem;
@@ -648,22 +654,18 @@
     .spec-table tbody tr:last-child td {
       border-bottom: none;
     }
-    /* 電腦版黃金欄寬比例（解決「洽詢」與「客製」斷字） */
     .spec-table th:nth-child(1), .spec-table td:nth-child(1) { width: 17%; }
     .spec-table th:nth-child(2), .spec-table td:nth-child(2) { width: 28%; }
     .spec-table th:nth-child(3), .spec-table td:nth-child(3) { width: 19%; white-space: nowrap; }
     .spec-table th:nth-child(4), .spec-table td:nth-child(4) { width: 21%; }
     .spec-table th:nth-child(5), .spec-table td:nth-child(5) { width: 15%; white-space: nowrap; }
 
-    /* 手機版自動轉為無橫向捲軸的直式卡片 */
     @media (max-width: 768px) {
       .spec-table, .spec-table tbody, .spec-table tr, .spec-table td {
         display: block;
         width: 100%;
       }
-      .spec-table thead {
-        display: none;
-      }
+      .spec-table thead { display: none; }
       .spec-table tr {
         background: var(--surface-alt);
         border: 1px solid var(--border);
@@ -671,9 +673,7 @@
         padding: 0.95rem 1.05rem;
         margin-bottom: 0.95rem;
       }
-      .spec-table tr:last-child {
-        margin-bottom: 0;
-      }
+      .spec-table tr:last-child { margin-bottom: 0; }
       .spec-table td {
         width: 100% !important;
         padding: 0.45rem 0;
@@ -707,7 +707,6 @@
       }
     }
 
-    /* 品牌傳承與本店空間（大標與故事內文統一置中對稱排版 ＋ 自動視覺平衡換行） */
     .about-wrap {
       max-width: 720px;
       margin: 0 auto 3.5rem;
@@ -759,9 +758,7 @@
       opacity: 0;
       transition: opacity 1.4s ease-in-out;
     }
-    .store-ambient-img.is-visible {
-      opacity: 1;
-    }
+    .store-ambient-img.is-visible { opacity: 1; }
     .store-info-content h3 {
       font-size: 1.65rem;
       color: var(--primary);
@@ -805,10 +802,7 @@
       flex-shrink: 0;
     }
 
-    /* 顧客真實回饋（極簡雜誌口碑引述帶，去卡片化、零 AI 感） */
-    #reviews {
-      display: none;
-    }
+    #reviews { display: none; }
     .reviews-header {
       text-align: center;
       margin-bottom: 2.75rem;
@@ -869,10 +863,7 @@
       color: var(--text-muted);
     }
 
-    /* 常見訂購問答 FAQ（極簡手風琴折疊設計，去卡片化） */
-    #faq {
-      display: none;
-    }
+    #faq { display: none; }
     .faq-wrap {
       max-width: 720px;
       margin: 0 auto;
@@ -886,12 +877,8 @@
       color: var(--primary);
       letter-spacing: 0.08em;
     }
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-    }
-    .faq-item:first-of-type {
-      border-top: 1px solid var(--border);
-    }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:first-of-type { border-top: 1px solid var(--border); }
     .faq-item summary {
       list-style: none;
       cursor: pointer;
@@ -906,12 +893,8 @@
       gap: 1rem;
       transition: color 0.2s;
     }
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-    .faq-item summary:hover {
-      color: var(--accent);
-    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--accent); }
     .faq-icon {
       font-family: "Noto Sans TC", sans-serif;
       font-size: 1.2rem;
@@ -920,9 +903,7 @@
       flex-shrink: 0;
       transition: transform 0.25s ease;
     }
-    .faq-item[open] .faq-icon {
-      transform: rotate(45deg);
-    }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); }
     .faq-answer {
       padding: 0 0 1.35rem 0;
       font-size: 0.94rem;
@@ -932,7 +913,6 @@
       white-space: pre-wrap;
     }
 
-    /* 門市聯絡與動態報導（左右等寬雙欄 ＋ 標籤固定對齊 ＋ 單行俐落不折行） */
     .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -945,9 +925,7 @@
       letter-spacing: 0.06em;
       margin-bottom: 1.25rem;
     }
-    .clean-list {
-      list-style: none;
-    }
+    .clean-list { list-style: none; }
     .clean-list li {
       padding: 0.85rem 0;
       border-bottom: 1px solid var(--border);
@@ -986,11 +964,8 @@
       color: var(--accent);
       transition: transform 0.2s ease;
     }
-    .clean-list a:hover .ext-arrow {
-      transform: translate(2px, -2px);
-    }
+    .clean-list a:hover .ext-arrow { transform: translate(2px, -2px); }
 
-    /* 右下角回到頂部按鈕 */
     .back-to-top {
       position: fixed;
       right: 1.25rem;
@@ -1014,7 +989,6 @@
       transform: translateY(-2px);
     }
 
-    /* 手機版專屬底部單手快捷列 */
     .mobile-bottom-bar { display: none; }
 
     footer {
@@ -1027,35 +1001,17 @@
       border-top: 1px solid rgba(230, 218, 203, 0.65);
     }
 
-    /* 平板直向與中等寬度視窗微調（769px ~ 1024px） */
     @media (max-width: 1024px) and (min-width: 769px) {
-      header {
-        padding: 0.85rem 4%;
-      }
-      nav {
-        gap: 1.1rem;
-      }
-      nav a {
-        font-size: 0.86rem;
-      }
-      section {
-        padding: 4.5rem 0;
-      }
-      .signature-layout, .signature-layout.is-reversed {
-        gap: 2.25rem;
-      }
-      .signature-img {
-        aspect-ratio: 4 / 3;
-      }
-      .signature-content h2 {
-        font-size: 1.85rem;
-      }
-      .reviews-grid {
-        gap: 1.65rem;
-      }
+      header { padding: 0.85rem 4%; }
+      nav { gap: 1.1rem; }
+      nav a { font-size: 0.86rem; }
+      section { padding: 4.5rem 0; }
+      .signature-layout, .signature-layout.is-reversed { gap: 2.25rem; }
+      .signature-img { aspect-ratio: 4 / 3; }
+      .signature-content h2 { font-size: 1.85rem; }
+      .reviews-grid { gap: 1.65rem; }
     }
 
-    /* 平板直向（768px 以下）與手機響應式調整（方案 A：圖文同屏 16:10 黃金比例） */
     @media (max-width: 768px) {
       header {
         flex-direction: column;
@@ -1082,47 +1038,28 @@
       }
       .signature-layout.is-reversed .signature-media { order: 1; }
       .signature-layout.is-reversed .signature-content { order: 2; }
-      .signature-img, .shoutao-featured-img {
-        aspect-ratio: 16 / 10;
-      }
-      .signature-content h2 {
-        font-size: 1.8rem;
-      }
-      .signature-lead {
-        margin-bottom: 1.1rem;
-      }
-
+      .signature-img, .shoutao-featured-img { aspect-ratio: 16 / 10; }
+      .signature-content h2 { font-size: 1.8rem; }
+      .signature-lead { margin-bottom: 1.1rem; }
       .reviews-grid, .reviews-grid.count-1, .reviews-grid.count-2 {
         grid-template-columns: 1fr;
         gap: 1.75rem;
       }
-      .review-quote-item {
-        justify-content: flex-start;
-      }
-
-      .seasonal-list {
-        gap: 2.75rem;
-      }
+      .review-quote-item { justify-content: flex-start; }
+      .seasonal-list { gap: 2.75rem; }
       .seasonal-item, .seasonal-item.is-reversed {
         grid-template-columns: 1fr;
         gap: 1.15rem;
         padding-bottom: 2.75rem;
       }
-      .seasonal-item:last-child {
-        padding-bottom: 0;
-      }
+      .seasonal-item:last-child { padding-bottom: 0; }
       .seasonal-item.is-reversed .product-gallery { order: 1; }
       .seasonal-item.is-reversed .seasonal-info { order: 2; }
     }
 
-    /* 針對 iPhone 等窄螢幕手機進一步收斂導覽列字距，確保 6 個選單 100% 容納不溢出 */
     @media (max-width: 430px) {
-      header {
-        padding: 0.65rem 2.5% 0.45rem;
-      }
-      nav {
-        gap: 0;
-      }
+      header { padding: 0.65rem 2.5% 0.45rem; }
+      nav { gap: 0; }
       nav a {
         font-size: 0.75rem;
         letter-spacing: 0;
@@ -1149,7 +1086,6 @@
       .reviews-header { text-align: left; margin-bottom: 2rem; }
       .faq-header { text-align: left; }
 
-      /* 方案 B：預設 2 格（撥打電話｜地圖導航），後台填入 LINE 網址自動切換為 3 格，支援 iOS 安全區 */
       .mobile-bottom-bar {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -1165,9 +1101,7 @@
         box-shadow: 0 -4px 16px rgba(74, 46, 27, 0.06);
         z-index: 100;
       }
-      .mobile-bottom-bar.has-line {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .mobile-bottom-bar.has-line { grid-template-columns: repeat(3, 1fr); }
       .mobile-bottom-bar a {
         text-align: center;
         padding: 0.85rem 0.25rem;
@@ -1208,7 +1142,6 @@
     </nav>
   </header>
 
-  <!-- 後台控制：最新公告橫幅 -->
   <div class="notice-banner" id="cms-notice-banner">
     <div class="notice-inner" id="cms-notice-inner">
       <span class="notice-pulse-dot" aria-hidden="true"></span>
@@ -1246,6 +1179,7 @@
             <span style="display: block; margin-top: 0.45rem;">嘴裡的幸福，也是心裡的疼惜——那一句話，讓這個餅有了靈魂。</span>
           </blockquote>
           <p class="signature-closing">希望你也能把這份溫柔，送給心裡重要的人。</p>
+          <a href="tengmou.html" class="detail-cta">查看疼某餅完整介紹 &rarr;</a>
         </div>
       </div>
     </section>
@@ -1267,6 +1201,7 @@
             <li>飽滿嚴選餡料，甜度適中老少咸宜</li>
             <li>常溫即食免炊蒸，保存與分送皆便利</li>
           </ul>
+          <a href="shoutao.html" class="detail-cta">查看大真烤壽桃與壽塔介紹 &rarr;</a>
         </div>
       </div>
     </section>
@@ -1282,7 +1217,7 @@
       </div>
       <div class="seasonal-list" id="cms-seasonal-list"></div>
 
-      <!-- 全品項規格一覽表（無價格、結構化純文字表格） -->
+      <!-- 全品項規格一覽表 -->
       <div class="spec-table-wrap">
         <div class="spec-table-header">
           <span class="section-eyebrow">PRODUCT SPECIFICATIONS</span>
@@ -1301,7 +1236,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>大真烤壽桃塔<br><span style="font-size: 0.78rem; font-weight: 300; color: var(--text-muted);">慶生・祝壽禮塔</span></td>
+              <td><a href="shoutao.html" style="color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px;">大真烤壽桃塔</a><br><span style="font-size: 0.78rem; font-weight: 300; color: var(--text-muted);">慶生・祝壽禮塔</span></td>
               <td data-label="規格／口味">18 顆（紅豆、綠豆各半）<br>另有大塔客製</td>
               <td data-label="素別">奶蛋素</td>
               <td data-label="保存期限">常溫 4 日</td>
@@ -1317,7 +1252,7 @@
             <tr>
               <td><a href="niangao.html" style="color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px;">歐式烤年糕</a></td>
               <td data-label="規格／口味">春節限定常溫禮盒（免蒸免炸）<br>詳情洽詢門市</td>
-              <td data-label="素別">依包裝標示／洽詢門市</td>
+              <td data-label="素別">奶蛋素</td>
               <td data-label="保存期限">常溫 5 天／冷藏 14 天<br>冷凍 60 天</td>
               <td data-label="預訂建議">歡迎來電預訂</td>
             </tr>
@@ -1330,7 +1265,6 @@
             </tr>
           </tbody>
         </table>
-        </div>
       </div>
     </section>
 
@@ -1366,7 +1300,6 @@
       </div>
     </section>
 
-    <!-- 後台控制：顧客真實回饋（極簡雜誌口碑引述帶） -->
     <section id="reviews">
       <div class="reviews-header">
         <span class="section-eyebrow" id="cms-reviews-eyebrow">VOICE OF GUESTS</span>
@@ -1375,7 +1308,6 @@
       <div class="reviews-grid" id="cms-reviews-list"></div>
     </section>
 
-    <!-- 後台控制：常見訂購問答 FAQ -->
     <section id="faq">
       <div class="faq-wrap">
         <div class="faq-header">
@@ -1412,7 +1344,6 @@
 
   <a href="#" class="back-to-top" aria-label="回到頂部">&uarr;</a>
 
-  <!-- 手機版專屬底部單手快捷列 -->
   <div class="mobile-bottom-bar" id="mobile-bottom-bar">
     <a href="tel:073903876" id="mobile-phone-link">撥打電話</a>
     <a href="https://maps.app.goo.gl/brA2iWapRoTcWSqUA" target="_blank" rel="noopener">地圖導航</a>
@@ -1423,24 +1354,18 @@
     <p>&copy; 1999–2026 綠州堡烘焙 / 大真烤壽桃. All Rights Reserved.</p>
   </footer>
 
-  <!-- 智慧型反複製與圖片保護腳本 -->
   <script>
     document.addEventListener('contextmenu', function(e) {
-      if (!e.target.closest('.clean-list')) {
-        e.preventDefault();
-      }
+      if (!e.target.closest('.clean-list')) { e.preventDefault(); }
     });
     document.addEventListener('keydown', function(e) {
       if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'a'].includes(e.key.toLowerCase())) {
         const selection = window.getSelection().toString();
-        if (!selection) {
-          e.preventDefault();
-        }
+        if (!selection) { e.preventDefault(); }
       }
     });
   </script>
 
-  <!-- 導覽列滾動監聽與阻尼捲動引擎 -->
   <script>
     (function initNavAndSmoothScroll() {
       const header = document.getElementById('site-header');
@@ -1450,9 +1375,7 @@
       let activeScrollAnimId = null;
 
       function easeInOutQuart(t) {
-        return t < 0.5
-          ? 8 * t * t * t * t
-          : 1 - Math.pow(-2 * t + 2, 4) / 2;
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
       }
 
       function getSectionAnchorEl(targetEl) {
@@ -1478,7 +1401,6 @@
           cancelAnimationFrame(activeScrollAnimId);
           activeScrollAnimId = null;
         }
-
         const startY = window.scrollY;
         const initialDestY = targetEl ? getExactTargetY(targetEl) : 0;
         const distance = Math.abs(initialDestY - startY);
@@ -1491,10 +1413,8 @@
           const elapsed = now - startTime;
           const progress = Math.min(elapsed / duration, 1);
           const eased = easeInOutQuart(progress);
-
           const currentDestY = targetEl ? getExactTargetY(targetEl) : 0;
           const currentY = startY + (currentDestY - startY) * eased;
-
           window.scrollTo(0, currentY);
 
           if (progress < 1) {
@@ -1502,12 +1422,9 @@
           } else {
             activeScrollAnimId = null;
             const finalY = targetEl ? getExactTargetY(targetEl) : 0;
-            if (Math.abs(window.scrollY - finalY) > 1) {
-              window.scrollTo(0, finalY);
-            }
+            if (Math.abs(window.scrollY - finalY) > 1) { window.scrollTo(0, finalY); }
           }
         }
-
         activeScrollAnimId = requestAnimationFrame(step);
       }
 
@@ -1527,24 +1444,16 @@
         }
         const navRect = nav.getBoundingClientRect();
         const linkRect = activeLink.getBoundingClientRect();
-        const left = linkRect.left - navRect.left;
         indicator.style.width = linkRect.width + 'px';
-        indicator.style.transform = `translateX(${left}px)`;
+        indicator.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
         indicator.style.opacity = '1';
       }
 
       function updateActiveSection() {
         const scrollY = window.scrollY;
-
-        if (scrollY > 24) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-
+        header.classList.toggle('scrolled', scrollY > 24);
         const headerOffset = header.getBoundingClientRect().height + 36;
         const visibleLinks = navLinks.filter(link => link.offsetParent !== null);
-
         const firstTarget = visibleLinks[0] ? document.querySelector(visibleLinks[0].getAttribute('href')) : null;
         if (firstTarget && scrollY + headerOffset < firstTarget.offsetTop) {
           navLinks.forEach(l => l.classList.remove('active'));
@@ -1561,9 +1470,7 @@
             if (target && target.style.display !== 'none') {
               const anchorEl = getSectionAnchorEl(target);
               const anchorTop = anchorEl.getBoundingClientRect().top + scrollY;
-              if (scrollY + headerOffset >= anchorTop) {
-                currentLink = link;
-              }
+              if (scrollY + headerOffset >= anchorTop) { currentLink = link; }
             }
           }
         }
@@ -1581,16 +1488,13 @@
         anchor.addEventListener('click', function(e) {
           const href = this.getAttribute('href');
           if (!href || !href.startsWith('#')) return;
-
           e.preventDefault();
-
           if (href === '#') {
             smoothScrollToTarget(null);
             navLinks.forEach(l => l.classList.remove('active'));
             indicator.style.opacity = '0';
             return;
           }
-
           const targetEl = document.querySelector(href);
           if (targetEl && targetEl.style.display !== 'none') {
             if (navLinks.includes(this)) {
@@ -1610,7 +1514,6 @@
     })();
   </script>
 
-  <!-- 自動讀取 Pages CMS 後台產生的 content.json 資料 -->
   <script>
     (async function loadCmsContent() {
       try {
@@ -1618,7 +1521,6 @@
         if (!res.ok) return;
         const data = await res.json();
 
-        // 1. 最新公告橫幅
         if (data.notice && data.notice.active && data.notice.text && data.notice.text.trim() !== '') {
           const badgeEl = document.getElementById('cms-notice-badge');
           if (data.notice.badge && data.notice.badge.trim() !== '') {
@@ -1628,33 +1530,22 @@
             badgeEl.style.display = 'none';
           }
 
-          const lines = data.notice.text
-            .split(/\r?\n/)
-            .map(line => line.trim())
-            .filter(Boolean);
-
+          const lines = data.notice.text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
           const textEl = document.getElementById('cms-notice-text');
           const bannerEl = document.getElementById('cms-notice-banner');
 
           if (lines.length > 0) {
             textEl.textContent = lines[0];
             bannerEl.style.display = 'block';
-
             if (lines.length > 1) {
               const rawSec = Number(data.notice.interval);
-              const safeSec = (!isNaN(rawSec) && rawSec > 0)
-                ? Math.min(Math.max(rawSec, 2.5), 12)
-                : 4.5;
-
+              const safeSec = (!isNaN(rawSec) && rawSec > 0) ? Math.min(Math.max(rawSec, 2.5), 12) : 4.5;
               let currentLineIdx = 0;
               let isPaused = false;
-
               bannerEl.addEventListener('mouseenter', () => { isPaused = true; });
               bannerEl.addEventListener('mouseleave', () => { isPaused = false; });
               bannerEl.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
-              bannerEl.addEventListener('touchend', () => {
-                setTimeout(() => { isPaused = false; }, 1500);
-              }, { passive: true });
+              bannerEl.addEventListener('touchend', () => { setTimeout(() => { isPaused = false; }, 1500); }, { passive: true });
 
               setInterval(() => {
                 if (isPaused || document.hidden) return;
@@ -1672,14 +1563,12 @@
           }
         }
 
-        // 2. 首頁封面文字
         if (data.hero) {
           if (data.hero.subtitle) document.getElementById('cms-hero-meta').textContent = data.hero.subtitle;
           if (data.hero.title) document.getElementById('cms-hero-title').textContent = data.hero.title;
           if (data.hero.description) document.getElementById('cms-hero-motto').textContent = data.hero.description;
         }
 
-        // 3. 招牌商品與節慶禮盒
         const metaActive = data.seasonal_meta ? (data.seasonal_meta.active !== false) : true;
         if (data.seasonal_meta) {
           if (data.seasonal_meta.eyebrow) document.getElementById('cms-seasonal-eyebrow').textContent = data.seasonal_meta.eyebrow;
@@ -1692,7 +1581,6 @@
         if (metaActive && visibleProducts.length > 0) {
           const listEl = document.getElementById('cms-seasonal-list');
           const tabsEl = document.getElementById('cms-category-tabs');
-
           const categories = ['全部品項', ...new Set(visibleProducts.map(p => (p.category && p.category.trim()) || '常態手作'))];
           let currentCategory = '全部品項';
 
@@ -1754,7 +1642,6 @@
             listEl.querySelectorAll('.product-gallery').forEach(gallery => {
               const imgs = JSON.parse(gallery.dataset.images || '[]');
               if (imgs.length <= 1) return;
-
               const mainImg = gallery.querySelector('.gallery-main-img');
               const counter = gallery.querySelector('.gallery-counter');
               const thumbBtns = Array.from(gallery.querySelectorAll('.gallery-thumb-btn'));
@@ -1790,9 +1677,7 @@
               }, { passive: true });
             });
 
-            if (typeof window.refreshNavIndicator === 'function') {
-              window.refreshNavIndicator();
-            }
+            if (typeof window.refreshNavIndicator === 'function') { window.refreshNavIndicator(); }
           }
 
           if (categories.length > 2) {
@@ -1818,7 +1703,6 @@
           document.getElementById('nav-seasonal').style.display = 'inline-block';
         }
 
-        // 4. 顧客真實回饋（極簡雜誌口碑引述帶，支援 1～3 則自適應欄寬）
         const reviewsActive = data.reviews_meta ? (data.reviews_meta.active !== false) : true;
         if (data.reviews_meta) {
           if (data.reviews_meta.eyebrow && data.reviews_meta.eyebrow.trim() !== '') {
@@ -1829,25 +1713,17 @@
           }
         }
         const allReviews = Array.isArray(data.reviews) ? data.reviews : [];
-        const visibleReviews = allReviews.filter(item =>
-          item &&
-          item.visible !== false &&
-          item.quote && item.quote.trim() !== ''
-        );
+        const visibleReviews = allReviews.filter(item => item && item.visible !== false && item.quote && item.quote.trim() !== '');
 
         if (reviewsActive && visibleReviews.length > 0) {
           const reviewsGridEl = document.getElementById('cms-reviews-list');
-          if (visibleReviews.length === 1) {
-            reviewsGridEl.classList.add('count-1');
-          } else if (visibleReviews.length === 2) {
-            reviewsGridEl.classList.add('count-2');
-          }
+          if (visibleReviews.length === 1) { reviewsGridEl.classList.add('count-1'); }
+          else if (visibleReviews.length === 2) { reviewsGridEl.classList.add('count-2'); }
 
           reviewsGridEl.innerHTML = visibleReviews.map(item => {
             const rawQuote = item.quote.trim().replace(/^「|」$/g, '');
             const authorText = item.author ? item.author.trim() : '';
             const tagText = item.tag ? item.tag.trim() : '';
-
             return `
               <article class="review-quote-item">
                 <p class="review-quote-text">「${rawQuote}」</p>
@@ -1860,11 +1736,9 @@
               </article>
             `;
           }).join('');
-
           document.getElementById('reviews').style.display = 'block';
         }
 
-        // 5. 常見訂購問答 FAQ
         const faqActive = data.faq_meta ? (data.faq_meta.active !== false) : true;
         if (data.faq_meta && data.faq_meta.title) {
           document.getElementById('cms-faq-title').textContent = data.faq_meta.title;
@@ -1877,10 +1751,7 @@
           const shouldOpenFirst = visibleFaqs.length === 1;
           faqListEl.innerHTML = visibleFaqs.map((item, idx) => `
             <details class="faq-item"${shouldOpenFirst && idx === 0 ? ' open' : ''}>
-              <summary>
-                <span>${item.question}</span>
-                <span class="faq-icon">+</span>
-              </summary>
+              <summary><span>${item.question}</span><span class="faq-icon">+</span></summary>
               <div class="faq-answer">${item.answer}</div>
             </details>
           `).join('');
@@ -1893,10 +1764,7 @@
             "mainEntity": visibleFaqs.map(item => ({
               "@type": "Question",
               "name": item.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": item.answer
-              }
+              "acceptedAnswer": { "@type": "Answer", "text": item.answer }
             }))
           };
           const scriptEl = document.createElement('script');
@@ -1905,14 +1773,12 @@
           document.head.appendChild(scriptEl);
         }
 
-        // 6. 門市資訊、LINE 官方帳號與 Google 結構化資料（JSON-LD）自動同步
         if (data.store) {
           if (data.store.name) document.getElementById('cms-store-name').textContent = data.store.name;
           if (data.store.subtitle && data.store.subtitle.trim() !== '') {
             document.getElementById('cms-store-subtitle').textContent = data.store.subtitle.trim();
           }
           if (data.store.description) document.getElementById('cms-store-desc').textContent = data.store.description;
-
           if (Array.isArray(data.store.highlights) && data.store.highlights.length > 0) {
             const validHighlights = data.store.highlights.filter(h => h && (h.title || h.text));
             if (validHighlights.length > 0) {
@@ -1921,7 +1787,6 @@
               `).join('');
             }
           }
-
           if (data.store.hours) document.getElementById('cms-store-hours').textContent = data.store.hours;
           if (data.store.phone) {
             const cleanPhone = data.store.phone.replace(/[^0-9]/g, '');
@@ -1946,17 +1811,12 @@
             const imgB = document.getElementById('cms-store-img-b');
             imgA.src = storeImgs[0];
             imgA.classList.add('is-visible');
-
             if (storeImgs.length > 1) {
               imgB.src = storeImgs[1];
               const rawFadeSec = Number(data.store.fade_interval);
-              const safeFadeSec = (!isNaN(rawFadeSec) && rawFadeSec > 0)
-                ? Math.min(Math.max(rawFadeSec, 3), 15)
-                : 5;
-
+              const safeFadeSec = (!isNaN(rawFadeSec) && rawFadeSec > 0) ? Math.min(Math.max(rawFadeSec, 3), 15) : 5;
               let storeIdx = 0;
               let showingA = true;
-
               setInterval(() => {
                 if (document.hidden) return;
                 storeIdx = (storeIdx + 1) % storeImgs.length;
@@ -1981,21 +1841,18 @@
             } else if (/^https?:\/\/line\.me\/R\/ti\/p\/@/i.test(lineUrl)) {
               lineUrl = lineUrl.replace(/\/@([^/?#]+)/, (_, id) => '/%40' + id);
             }
-
             const lineLink = document.getElementById('cms-line-link');
             lineLink.href = lineUrl;
             if (data.store.line_label && data.store.line_label.trim() !== '') {
               lineLink.textContent = data.store.line_label.trim();
             }
             document.getElementById('cms-line-row').style.display = 'flex';
-
             const mobileLine = document.getElementById('mobile-line-link');
             mobileLine.href = lineUrl;
             mobileLine.style.display = 'block';
             document.getElementById('mobile-bottom-bar').classList.add('has-line');
           }
 
-          // 自動同步 Pages CMS 門市資訊至 Google 結構化資料（JSON-LD）
           const schemaEl = document.getElementById('bakery-schema');
           if (schemaEl) {
             try {
@@ -2027,7 +1884,6 @@
           }
         }
 
-        // 7. 最新動態與報導
         if (data.press_meta) {
           if (data.press_meta.eyebrow && data.press_meta.eyebrow.trim() !== '') {
             document.getElementById('cms-press-eyebrow').textContent = data.press_meta.eyebrow.trim();
@@ -2038,10 +1894,7 @@
         }
         if (Array.isArray(data.press_items)) {
           const validPress = data.press_items.filter(item =>
-            item &&
-            item.visible !== false &&
-            item.label && item.label.trim() !== '' &&
-            item.title && item.title.trim() !== ''
+            item && item.visible !== false && item.label && item.label.trim() !== '' && item.title && item.title.trim() !== ''
           );
           const pressListEl = document.getElementById('cms-press-list');
           if (validPress.length > 0) {
@@ -2060,9 +1913,7 @@
           }
         }
 
-        if (typeof window.refreshNavIndicator === 'function') {
-          window.refreshNavIndicator();
-        }
+        if (typeof window.refreshNavIndicator === 'function') { window.refreshNavIndicator(); }
       } catch (e) {
         console.warn('CMS content fallback to static HTML:', e);
       }
