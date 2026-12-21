@@ -310,7 +310,7 @@
       display: block;
     }
 
-    /* 延伸閱讀 / 互相導流推薦卡片 */
+    /* 延伸閱讀 / 互相導流推薦卡片（雙卡並排） */
     .recommend-section {
       border-bottom: none;
       padding-top: 2rem;
@@ -319,10 +319,15 @@
       font-size: 1.35rem;
       margin-bottom: 1.25rem;
     }
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
     .recommend-card {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -337,27 +342,27 @@
       box-shadow: 0 10px 24px rgba(74, 46, 27, 0.08);
     }
     .recommend-card img {
-      width: 110px;
-      height: 110px;
+      width: 100px;
+      height: 100px;
       object-fit: cover;
       border-radius: 8px;
       flex-shrink: 0;
     }
     .recommend-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--primary);
       margin-bottom: 0.35rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
     .recommend-card p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 300;
       color: var(--text-muted);
       line-height: 1.6;
       margin-bottom: 0.5rem;
     }
     .recommend-link {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--accent-hover);
       font-weight: 500;
       letter-spacing: 0.05em;
@@ -383,6 +388,7 @@
       .gallery-duo, .gallery-trio { grid-template-columns: 1fr; gap: 1.25rem; }
       .spec-wrap { grid-template-columns: 1fr; gap: 1.75rem; }
       .spec-list li { flex-direction: column; gap: 0.2rem; }
+      .recommend-grid { grid-template-columns: 1fr; }
       .recommend-card {
         flex-direction: column;
         align-items: flex-start;
@@ -500,7 +506,7 @@
     <section class="detail-section">
       <span class="eyebrow">KAOHSIUNG LIMITED</span>
       <h2>高雄限定：傳統祝壽壽塔</h2>
-      <p class="section-intro">不走插電閃燈的電子花車路線，回歸傳統「一對」祝壽（象徵福壽雙全、圓滿吉祥）。一座為<strong>長壽麵線</strong>，另一座以自家招牌<strong>疼某餅（甜餡餅）</strong>堆疊。提供大小兩種尺寸；因容易碰撞損壞，恕不提供宅配，<strong>僅限高雄地區</strong>（達一定數量可親送）。</p>
+      <p class="section-intro">不走插電閃燈的電子花車路線，回歸傳統「一對」祝壽（象徵福壽雙全、圓滿吉祥）。一座為<strong>長壽麵線</strong>，另一座以自家招牌<strong>疼某餅（甜餡餅）</strong>堆疊。提供大小兩種尺寸；因壽塔體積較大且易碰撞損壞，<strong>建議門市自取為主</strong>，實際配送方式與外送門檻歡迎來電或透過官方 LINE（@kg123）洽詢。</p>
       <div class="gallery-trio">
         <figure class="gallery-card portrait">
           <img src="images/longevity-tower-01.webp" alt="綠州堡傳統祝壽壽塔 門市特寫" loading="lazy">
@@ -519,15 +525,25 @@
 
     <section class="detail-section recommend-section">
       <span class="eyebrow">ALSO RECOMMENDED</span>
-      <h2>鎮店招牌推薦</h2>
-      <a href="tengmou.html" class="recommend-card">
-        <img src="images/tengmou-cake-04.jpg" alt="疼某餅" loading="lazy">
-        <div>
-          <h3>疼某餅（台灣餅獲獎代表作）</h3>
-          <p>獨家販售 20 餘年，糯米粉拌牛奶軟糯不黏牙、清酥不易掉屑（奶素）。也是傳統祝壽壽塔的經典主角。</p>
-          <span class="recommend-link">查看商品介紹 &rarr;</span>
-        </div>
-      </a>
+      <h2>更多招牌推薦</h2>
+      <div class="recommend-grid">
+        <a href="tengmou.html" class="recommend-card">
+          <img src="images/tengmou-cake-04.jpg" alt="疼某餅" loading="lazy">
+          <div>
+            <h3>疼某餅（台灣餅獲獎）</h3>
+            <p>獨家販售 20 餘年，軟糯不黏牙、清酥不易掉屑（奶素）。也是祝壽壽塔的經典主角。</p>
+            <span class="recommend-link">查看商品介紹 &rarr;</span>
+          </div>
+        </a>
+        <a href="niangao.html" class="recommend-card">
+          <img src="images/baked-niangao-01.jpg" alt="歐式烤年糕" loading="lazy">
+          <div>
+            <h3>歐式烤年糕（年節限定）</h3>
+            <p>免蒸免炸切片即食（奶蛋素）。非年節期間若有大量訂購需求，歡迎來電洽詢。</p>
+            <span class="recommend-link">查看商品介紹 &rarr;</span>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
 

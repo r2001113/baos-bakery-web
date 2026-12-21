@@ -276,7 +276,7 @@
       text-align: center;
     }
 
-    /* 延伸閱讀 / 互相導流推薦卡片 */
+    /* 延伸閱讀 / 互相導流推薦卡片（雙卡並排） */
     .recommend-section {
       border-bottom: none;
       padding-top: 2rem;
@@ -285,10 +285,15 @@
       font-size: 1.35rem;
       margin-bottom: 1.25rem;
     }
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
     .recommend-card {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -303,27 +308,27 @@
       box-shadow: 0 10px 24px rgba(74, 46, 27, 0.08);
     }
     .recommend-card img {
-      width: 110px;
-      height: 110px;
+      width: 100px;
+      height: 100px;
       object-fit: cover;
       border-radius: 8px;
       flex-shrink: 0;
     }
     .recommend-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--primary);
       margin-bottom: 0.35rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
     .recommend-card p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 300;
       color: var(--text-muted);
       line-height: 1.6;
       margin-bottom: 0.5rem;
     }
     .recommend-link {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--accent-hover);
       font-weight: 500;
       letter-spacing: 0.05em;
@@ -349,6 +354,7 @@
       .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
       .spec-list li { flex-direction: column; gap: 0.2rem; }
       .gallery-duo { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+      .recommend-grid { grid-template-columns: 1fr; }
       .recommend-card {
         flex-direction: column;
         align-items: flex-start;
@@ -383,7 +389,7 @@
         <h1>疼某餅</h1>
         <p class="subtitle">軟糯不黏牙、清酥不易掉屑的溫柔</p>
         <p class="hero-desc">很多人會將疼某餅與傳統老婆餅混淆，其實這是綠州堡獨家研發販售 20 餘年的鎮店招牌。</p>
-        <p class="hero-desc">起心動念很單純——想做一款好吃、耐吃、乾乾淨淨，吃完不會弄得滿桌碎屑的餅。</p>
+        <p class="hero-desc">創辦人當初的起心動念很單純——想做一款好吃、耐吃、乾乾淨淨，吃完不會弄得滿桌碎屑的餅。</p>
         <blockquote class="story-quote">
           「帶回家給太太，就不用再忙著掃滿地餅屑了。」<br>
           <span style="display: block; margin-top: 0.35rem;">嘴裡的幸福，也是心裡的疼惜——這就是台語「疼某」的由來。</span>
@@ -442,15 +448,25 @@
 
     <section class="detail-section recommend-section">
       <span class="eyebrow">ALSO RECOMMENDED</span>
-      <h2>年節送禮推薦</h2>
-      <a href="niangao.html" class="recommend-card">
-        <img src="images/baked-niangao-01.jpg" alt="歐式烤年糕" loading="lazy">
-        <div>
-          <h3>歐式烤年糕（春節限定）</h3>
-          <p>熱銷十年、不需炊蒸炸即可切片食用，Q 軟爽口濃郁奶香（奶蛋素）。</p>
-          <span class="recommend-link">查看商品介紹 &rarr;</span>
-        </div>
-      </a>
+      <h2>更多招牌推薦</h2>
+      <div class="recommend-grid">
+        <a href="shoutao.html" class="recommend-card">
+          <img src="images/shoutao.webp" alt="大真烤壽桃" loading="lazy">
+          <div>
+            <h3>大真烤壽桃（不噴色素）</h3>
+            <p>傳承父母之名與獲獎手藝，牛奶雞蛋烘焙自然金黃，退冰即食免加熱。</p>
+            <span class="recommend-link">查看商品介紹 &rarr;</span>
+          </div>
+        </a>
+        <a href="niangao.html" class="recommend-card">
+          <img src="images/baked-niangao-01.jpg" alt="歐式烤年糕" loading="lazy">
+          <div>
+            <h3>歐式烤年糕（年節限定）</h3>
+            <p>免蒸免炸切片即食（奶蛋素）。非年節期間若有大量訂購需求，歡迎來電洽詢。</p>
+            <span class="recommend-link">查看商品介紹 &rarr;</span>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
 
