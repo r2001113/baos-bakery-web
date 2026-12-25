@@ -6,7 +6,7 @@
 
   <title>大真烤壽桃｜不噴色素・退冰即食金黃壽桃・綠州堡烘焙（高雄老字號）</title>
 
-  <meta name="description" content="大真烤壽桃傳承創辦人獲獎手藝，取父母「大滎」與「素真」之名。以牛奶、雞蛋、奶粉烘焙出自然金黃烤色、不噴人工色素，退冰即食免加熱。提供 18 顆慶生組（紅豆、綠豆各半，可親手寫字）、少量預訂、外縣市宅配及高雄限定傳統祝壽壽塔。歡迎來電 07-390-3876 預訂。">
+  <meta name="description" content="大真烤壽桃傳承創辦人獲獎手藝，取父母「大滎」與「素真」之名。以天然奶油、雞蛋、牛奶烘焙出自然金黃烤色、不噴人工色素（奶蛋素），退冰即食免加熱。提供 18 顆慶生組（經典紅豆、清香綠豆各半，可親手寫字）、少量預訂、宮廟團體大量訂購、外縣市宅配及高雄限定傳統祝壽壽塔。歡迎來電 07-390-3876 預訂。">
 
   <link rel="canonical" href="https://www.baos-bakery.com.tw/shoutao">
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="product">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="大真烤壽桃｜不噴色素・退冰即食金黃壽桃｜綠州堡烘焙">
-  <meta property="og:description" content="誰說壽桃只能蒸、只能拜拜？牛奶雞蛋細火慢烤的自然金黃，退冰就能直接吃。18 顆慶生組可親手題字祝福，歡迎來電預訂。">
+  <meta property="og:description" content="誰說壽桃只能蒸、只能拜拜？天然奶油、雞蛋、牛奶細火慢烤的自然金黃（奶蛋素），退冰就能直接吃。18 顆慶生組可親手題字祝福，亦歡迎宮廟與團體大量訂購。">
   <meta property="og:url" content="https://www.baos-bakery.com.tw/shoutao">
   <meta property="og:image" content="https://www.baos-bakery.com.tw/images/shoutao.jpg">
 
@@ -29,7 +29,7 @@
       "https://www.baos-bakery.com.tw/images/shoutao-01.webp",
       "https://www.baos-bakery.com.tw/images/longevity-tower-01.webp"
     ],
-    "description": "大真烤壽桃取自創辦人父母「大滎」與「素真」各一字，承襲 1992 年全省糕餅評鑑金牌獎手藝。以牛奶、雞蛋、奶粉烘焙出自然金黃色澤、無人工色素，退冰即食免加熱。",
+    "description": "大真烤壽桃取自創辦人父母「大滎」與「素真」各一字，承襲 1992 年全省糕餅評鑑金牌獎手藝。以天然奶油、雞蛋、牛奶烘焙出自然金黃色澤、無人工色素（奶蛋素），常溫保存 5 天、冷凍退冰即食免加熱。",
     "url": "https://www.baos-bakery.com.tw/shoutao",
     "publisher": {
       "@type": "Bakery",
@@ -236,6 +236,81 @@
       line-height: 1.75;
     }
 
+    /* 傳統炊蒸 vs 大真烘焙 對比區塊 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+      margin-top: 1.5rem;
+    }
+    .compare-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.4rem;
+    }
+    .compare-card.is-highlight {
+      border: 1.5px solid var(--accent);
+      background: #fffdf9;
+    }
+    .compare-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .compare-card.is-highlight .compare-label {
+      color: var(--accent-hover);
+      font-weight: 500;
+    }
+    .compare-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .compare-list li {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      padding-left: 1.15rem;
+      position: relative;
+      line-height: 1.7;
+    }
+    .compare-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+    .compare-card.is-highlight .compare-list li {
+      color: var(--text);
+      font-weight: 400;
+    }
+    .compare-card.is-highlight .compare-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .compare-vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--accent-hover);
+      letter-spacing: 0.1em;
+      padding: 0 0.25rem;
+    }
+
     /* 雙圖 / 三圖展示 */
     .gallery-duo {
       display: grid;
@@ -385,6 +460,8 @@
       .hero-block { grid-template-columns: 1fr; gap: 1.75rem; padding-bottom: 2.5rem; }
       h1 { font-size: 1.8rem; }
       .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .compare-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .compare-vs { padding: 0.25rem 0; font-size: 0.95rem; }
       .gallery-duo, .gallery-trio { grid-template-columns: 1fr; gap: 1.25rem; }
       .spec-wrap { grid-template-columns: 1fr; gap: 1.75rem; }
       .spec-list li { flex-direction: column; gap: 0.2rem; }
@@ -422,8 +499,8 @@
         <span class="eyebrow">承襲父母之名・真材實料手工烘焙</span>
         <h1>大真烤壽桃</h1>
         <p class="subtitle">不噴色素、退冰即食，連年輕人都愛上的金黃壽桃</p>
-        <p class="hero-desc">誰說壽桃只能蒸、只能拜拜、只能給長輩吃？大真烤壽桃以牛奶、雞蛋與奶粉細火慢烤，表面呈現自然金黃、口感 Q 彈紮實。</p>
-        <p class="hero-desc">無論是神明祝壽、親友慶生，或是單純想吃點好的，退冰就能直接享用。</p>
+        <p class="hero-desc">誰說壽桃只能蒸、只能拜拜、只能給長輩吃？大真烤壽桃以天然奶油、雞蛋與牛奶細火慢烤，表面呈現自然金黃、口感 Q 韌紮實，越嚼越香。</p>
+        <p class="hero-desc">無論是神明祝壽、宮廟敬獻、親友慶生，或是單純想吃點好的，退冰就能直接享用。</p>
         <div class="cta-group">
           <a href="tel:073903876" class="btn btn-primary">來電預訂 07-390-3876</a>
           <a href="https://line.me/R/ti/p/%40kg123" target="_blank" rel="noopener" class="btn btn-outline">官方 LINE @kg123 洽詢</a>
@@ -437,7 +514,7 @@
       <div class="feature-grid">
         <div class="feature-card">
           <h3>天然金黃・告別紅色色素</h3>
-          <p>告別傳統白饅頭壽桃外層噴灑紅色色素的疑慮，嚴選牛奶、雞蛋、奶粉烘烤出自然金黃色澤與濃郁奶香。</p>
+          <p>告別傳統白饅頭壽桃外層噴灑紅色色素的疑慮，嚴選天然奶油、雞蛋與牛奶烘烤出自然金黃色澤與濃郁奶香。</p>
         </div>
         <div class="feature-card">
           <h3>退冰即食・耐放不浪費</h3>
@@ -445,7 +522,34 @@
         </div>
         <div class="feature-card">
           <h3>慶生新創意・親手寫字更有溫度</h3>
-          <p>18 顆慶生大真烤壽桃（紅豆、綠豆口味各半），不怕奶油砸臉毀了妝容，慶生完一人一顆剛剛好；還可提供親手題字服務，比機器印刷更有心意。</p>
+          <p>18 顆慶生大真烤壽桃（經典紅豆、清香綠豆口味各半），不怕奶油砸臉毀了妝容，慶生完一人一顆剛剛好；還可提供親手題字服務，比機器印刷更有心意。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <span class="eyebrow">BAKING VS STEAMING</span>
+      <h2>敬神的心・越烤越香</h2>
+      <p class="section-intro">壽桃，是人與神溝通的信物。傳統炊蒸壽桃濕度較高，保存時間較為有限。「大真烤壽桃」以烘焙取代炊蒸，麵皮 Q 韌、越嚼越香，內餡綿密不膩——不僅外型圓滿金黃討喜，也大大延長了賞味與供奉期限。</p>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <span class="compare-label">TRADITIONAL</span>
+          <h3>傳統炊蒸</h3>
+          <ul class="compare-list">
+            <li>濕度較高，易受潮</li>
+            <li>外觀軟塌，易變形</li>
+            <li>常溫保存時間有限，難保存</li>
+          </ul>
+        </div>
+        <div class="compare-vs">VS</div>
+        <div class="compare-card is-highlight">
+          <span class="compare-label">DA ZHEN BAKERY</span>
+          <h3>大真烘焙</h3>
+          <ul class="compare-list">
+            <li>常溫保存 5 天，好保存</li>
+            <li>外型圓滿金黃，不變形</li>
+            <li>麵皮 Q 韌越嚼越香，更好吃</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -490,11 +594,12 @@
       <h2>商品規格與訂購資訊</h2>
       <div class="spec-wrap">
         <ul class="spec-list">
-          <li><strong>口味選擇</strong><span>紅豆、綠豆（18 顆慶生組為紅豆、綠豆口味各半）</span></li>
-          <li><strong>主要成分</strong><span>牛奶、雞蛋、奶粉等（實際成分與素別依門市包裝標示為準）</span></li>
+          <li><strong>口味選擇</strong><span>經典紅豆（相思綿密）、清香綠豆（爽口細緻）；18 顆慶生組為紅豆、綠豆各半</span></li>
+          <li><strong>主要成分</strong><span>天然奶油、雞蛋、牛奶等（依門市包裝標示為準）</span></li>
+          <li><strong>素別</strong><span>奶蛋素</span></li>
           <li><strong>客製服務</strong><span>18 顆慶生組可提供表面親手題字祝福服務</span></li>
           <li><strong>保存期限</strong><span>常溫 5 天、冷凍 1 個月（冷凍退冰即可直接食用，無需加熱）</span></li>
-          <li><strong>訂購彈性</strong><span>幾乎每日現烤，少量（3 顆、6 顆）亦可預訂；提供外縣市宅配服務</span></li>
+          <li><strong>訂購彈性</strong><span>幾乎每日現烤，少量（3 顆、6 顆）亦可預訂；亦歡迎宮廟、企業團體大量訂購，提供外縣市宅配服務</span></li>
           <li><strong>訂購專線</strong><span>電話：(07) 390-3876｜傳真：(07) 389-0567</span></li>
           <li><strong>門市自取</strong><span>高雄市三民區建興路 195 號（每日 09:30 - 22:30）<br>年節或店務營業時間可能調整，建議前往前先來電確認</span></li>
           <li><strong>禮盒價格</strong><span>歡迎來電或透過官方 LINE（@kg123）洽詢最新報價與預訂檔期</span></li>
