@@ -59,7 +59,8 @@
       }
     ],
     "sameAs": [
-      "https://www.facebook.com/baosbakery3903876/"
+      "https://www.facebook.com/baosbakery3903876",
+      "https://www.instagram.com/explore/locations/649819898/lu-zhou-bao-hong-bei/"
     ]
   }
   </script>
@@ -1057,15 +1058,6 @@
       .seasonal-item.is-reversed .seasonal-info { order: 2; }
     }
 
-    @media (max-width: 430px) {
-      header { padding: 0.65rem 2.5% 0.45rem; }
-      nav { gap: 0; }
-      nav a {
-        font-size: 0.75rem;
-        letter-spacing: 0;
-        padding: 0.28rem 0.05rem;
-      }
-    }
 
     @media (max-width: 600px) {
       .notice-banner {
@@ -1122,6 +1114,16 @@
       }
       footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
     }
+
+    @media (max-width: 430px) {
+      header { padding: 0.65rem 2.5% 0.45rem; }
+      nav { gap: 0; }
+      nav a {
+        font-size: 0.75rem;
+        letter-spacing: 0;
+        padding: 0.28rem 0.05rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1131,7 +1133,7 @@
       <img src="images/logo.jpg" alt="綠州堡烘焙 Logo" class="brand-logo">
       <span class="brand-text">綠州堡烘焙</span>
     </a>
-    <nav id="main-nav">
+    <nav id="main-nav" aria-label="主要導覽">
       <a href="#signature">疼某餅</a>
       <a href="#shoutao">大真烤壽桃</a>
       <a href="#seasonal" id="nav-seasonal" style="display: none;">招牌商品</a>
@@ -1195,7 +1197,7 @@
           <h2>大真烤壽桃</h2>
           <p class="signature-lead">細火烘焙出醇厚餅香與飽滿內餡的祝壽首選</p>
           <p>承襲三十餘年老師傅烘焙工藝，將傳統蒸製壽桃改良為金黃酥香的「烤壽桃」，外皮醇厚紮實、內餡綿密不甜膩。</p>
-          <p>免蒸熱、免冷凍解凍，常溫拆封即可品嚐最佳風味，無論長輩祝壽、生日慶賀或神明聖誕敬獻，皆大方體面。</p>
+          <p>常溫拆封即可品嚐最佳風味；若採冷凍保存，退冰即食免炊蒸加熱，無論長輩祝壽、生日慶賀或神明聖誕敬獻，皆大方體面。</p>
           <ul class="feature-highlights">
             <li>純手工細火慢烤，餅皮香氣濃郁不乾口</li>
             <li>飽滿嚴選餡料，甜度適中老少咸宜</li>
@@ -1216,13 +1218,15 @@
         <div class="category-tabs" id="cms-category-tabs" role="tablist"></div>
       </div>
       <div class="seasonal-list" id="cms-seasonal-list"></div>
+    </section>
 
-      <!-- 全品項規格一覽表 -->
-      <div class="spec-table-wrap">
+    <!-- 全品項規格一覽表（獨立區塊，避免隨 #seasonal 隱藏；註：若桌機目測與上方 #seasonal 的 5.5rem + 5.5rem 上下距偏寬，可在此調整 padding-top） -->
+    <section id="specs">
+      <div class="spec-table-wrap" style="margin-top: 0; padding-top: 0; border-top: none;">
         <div class="spec-table-header">
           <span class="section-eyebrow">PRODUCT SPECIFICATIONS</span>
           <h3>全品項規格一覽</h3>
-          <p class="spec-table-note">全站商品價格請以門市現場或來電報價為準，歡迎來電 07-390-3876 或官方 LINE（@kg123）洽詢預訂。</p>
+          <p class="spec-table-note">全站商品價格請以門市現場或來電報價為準，歡迎來電 07-390-3876、傳真 07-389-0567 或官方 LINE（@kg123）洽詢預訂。</p>
         </div>
         <table class="spec-table" aria-label="綠州堡烘焙全品項規格一覽">
           <thead>
@@ -1237,7 +1241,7 @@
           <tbody>
             <tr>
               <td><a href="/shoutao" style="color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px;">大真烤壽桃塔</a><br><span style="font-size: 0.78rem; font-weight: 300; color: var(--text-muted);">慶生・祝壽禮塔</span></td>
-              <td data-label="規格／口味">18 顆（紅豆、綠豆各半）<br>另有大塔客製</td>
+              <td data-label="規格／口味">經典 18 顆慶生組（紅豆、綠豆各半）<br>傳統一對祝壽壽塔（大真烤壽桃塔＋疼某餅／長壽麵線＋疼某餅，客製搭配）</td>
               <td data-label="素別">奶蛋素</td>
               <td data-label="保存期限">常溫 5 日／冷凍 1 個月</td>
               <td data-label="預訂建議">3～5 天前預約</td>
@@ -1283,8 +1287,8 @@
       </div>
       <div class="store-showcase">
         <div class="store-ambient-frame" id="cms-store-frame">
-          <img src="images/store.jpg" alt="綠州堡烘焙高雄三民區門市空間" class="store-ambient-img is-visible" id="cms-store-img-a" loading="lazy">
-          <img src="images/store.jpg" alt="綠州堡烘焙門市陳列氛圍" class="store-ambient-img" id="cms-store-img-b" loading="lazy">
+          <img src="images/store-01.jpg" alt="綠州堡烘焙高雄三民區門市空間" class="store-ambient-img is-visible" id="cms-store-img-a" loading="lazy">
+          <img src="images/store-01.jpg" alt="綠州堡烘焙門市陳列氛圍" class="store-ambient-img" id="cms-store-img-b" loading="lazy">
         </div>
         <div class="store-info-content">
           <span class="section-eyebrow">FLAGSHIP STORE</span>
@@ -1311,7 +1315,7 @@
     <section id="faq">
       <div class="faq-wrap">
         <div class="faq-header">
-          <span class="section-eyebrow">ORDERING & CARE</span>
+          <span class="section-eyebrow">ORDERING &amp; CARE</span>
           <h2 id="cms-faq-title">常見訂購與保存問答</h2>
         </div>
         <div id="cms-faq-list"></div>
@@ -1325,16 +1329,17 @@
           <h2>門市與訂購洽詢</h2>
           <ul class="clean-list">
             <li><strong>服務專線</strong><span><a href="tel:073903876" id="cms-store-phone">07-390-3876</a></span></li>
+            <li id="cms-store-fax-row"><strong>傳真專線</strong><span id="cms-store-fax">07-389-0567</span></li>
             <li><strong>營業時間</strong><span id="cms-store-hours">週一至週日 09:30 - 22:30</span></li>
             <li><strong>門市地址</strong><span><a href="https://maps.app.goo.gl/brA2iWapRoTcWSqUA" target="_blank" rel="noopener" id="cms-store-address">高雄市三民區寶中里建興路195號（開啟地圖）</a></span></li>
             <li id="cms-line-row" style="display: none;"><strong>線上訂購</strong><span><a href="#" target="_blank" rel="noopener" id="cms-line-link">加入官方 LINE 線上預訂</a></span></li>
           </ul>
         </div>
         <div class="info-block" id="cms-press-block">
-          <span class="section-eyebrow" id="cms-press-eyebrow">NEWS & PRESS</span>
+          <span class="section-eyebrow" id="cms-press-eyebrow">NEWS &amp; PRESS</span>
           <h2 id="cms-press-title">最新動態與報導</h2>
           <ul class="clean-list" id="cms-press-list">
-            <li><strong>官方粉專</strong><span><a href="https://www.facebook.com/baosbakery3903876/" target="_blank" rel="noopener">綠州堡烘焙 Facebook（節慶預購與公告）<span class="ext-arrow" aria-hidden="true">↗</span></a></span></li>
+            <li><strong>官方粉專</strong><span><a href="https://www.facebook.com/baosbakery3903876" target="_blank" rel="noopener">綠州堡烘焙 Facebook（節慶預購與公告）<span class="ext-arrow" aria-hidden="true">↗</span></a></span></li>
             <li><strong>專題報導</strong><span><a href="https://www.estwedding.com/archives/8396" target="_blank" rel="noopener">品牌工藝故事與特色介紹<span class="ext-arrow" aria-hidden="true">↗</span></a></span></li>
           </ul>
         </div>
@@ -1521,10 +1526,22 @@
         if (!res.ok) return;
         const data = await res.json();
 
-        if (data.notice && data.notice.active && data.notice.text && data.notice.text.trim() !== '') {
+        const escapeHtml = (str) => String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+        const asTrimmed = (v) => (typeof v === 'string' ? v.trim() : '');
+        const safeHttpUrl = (u) => {
+          const s = asTrimmed(u);
+          return /^https?:\/\//i.test(s) ? s : '';
+        };
+
+        if (data.notice && data.notice.active && asTrimmed(data.notice.text) !== '') {
           const badgeEl = document.getElementById('cms-notice-badge');
-          if (data.notice.badge && data.notice.badge.trim() !== '') {
-            badgeEl.textContent = data.notice.badge.trim();
+          if (asTrimmed(data.notice.badge) !== '') {
+            badgeEl.textContent = asTrimmed(data.notice.badge);
             badgeEl.style.display = 'inline-block';
           } else {
             badgeEl.style.display = 'none';
@@ -1581,46 +1598,52 @@
         if (metaActive && visibleProducts.length > 0) {
           const listEl = document.getElementById('cms-seasonal-list');
           const tabsEl = document.getElementById('cms-category-tabs');
-          const categories = ['全部品項', ...new Set(visibleProducts.map(p => (p.category && p.category.trim()) || '常態手作'))];
+          const categories = ['全部品項', ...new Set(visibleProducts.map(p => asTrimmed(p.category) || '常態手作'))];
           let currentCategory = '全部品項';
 
           function renderProducts(filterCat) {
             const filtered = filterCat === '全部品項'
               ? visibleProducts
-              : visibleProducts.filter(p => ((p.category && p.category.trim()) || '常態手作') === filterCat);
+              : visibleProducts.filter(p => (asTrimmed(p.category) || '常態手作') === filterCat);
 
             listEl.innerHTML = filtered.map((item, idx) => {
               let imgList = [];
               if (Array.isArray(item.images) && item.images.length > 0) {
-                imgList = item.images.filter(Boolean).map(src => src.replace(/^\//, ''));
-              } else if (item.image) {
-                imgList = [item.image.replace(/^\//, '')];
+                imgList = item.images.filter(s => typeof s === 'string' && s.trim() !== '').map(src => src.trim().replace(/^\//, ''));
+              } else if (typeof item.image === 'string' && item.image.trim() !== '') {
+                imgList = [item.image.trim().replace(/^\//, '')];
               }
               if (imgList.length === 0) imgList = ['images/shoutao.jpg'];
 
               const hasMulti = imgList.length > 1;
               const isReversed = idx % 2 === 1 ? ' is-reversed' : '';
-              const catName = (item.category && item.category.trim()) || '常態手作';
+              const catName = escapeHtml(asTrimmed(item.category) || '常態手作');
+              const tagText = escapeHtml(asTrimmed(item.tag));
+              const itemName = escapeHtml(asTrimmed(item.name));
+              const itemPrice = escapeHtml(asTrimmed(item.price));
+              const itemDesc = escapeHtml(typeof item.description === 'string' ? item.description : '');
+              const safeImagesAttr = escapeHtml(JSON.stringify(imgList));
 
               const thumbsHtml = hasMulti ? `
                 <div class="gallery-thumbs">
                   ${imgList.map((src, i) => `
                     <button type="button" class="gallery-thumb-btn${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="檢視第 ${i + 1} 張照片">
-                      <img src="${src}" alt="" loading="lazy">
+                      <img src="${escapeHtml(src)}" alt="" loading="lazy">
                     </button>
                   `).join('')}
                 </div>
               ` : '';
 
-              const occasionHtml = item.occasion && item.occasion.trim() !== ''
-                ? `<div class="seasonal-occasion">適合場合｜<span>${item.occasion.trim()}</span></div>`
+              const occasionRaw = asTrimmed(item.occasion);
+              const occasionHtml = occasionRaw !== ''
+                ? `<div class="seasonal-occasion">適合場合｜<span>${escapeHtml(occasionRaw)}</span></div>`
                 : '';
 
               return `
                 <div class="seasonal-item${isReversed}">
-                  <div class="product-gallery" data-images='${JSON.stringify(imgList)}' data-current="0">
+                  <div class="product-gallery" data-images="${safeImagesAttr}" data-current="0">
                     <div class="gallery-main-wrap">
-                      <img src="${imgList[0]}" alt="${item.name || '綠州堡招牌商品'}" class="gallery-main-img" loading="lazy">
+                      <img src="${escapeHtml(imgList[0])}" alt="${itemName || '綠州堡招牌商品'}" class="gallery-main-img" loading="lazy">
                       ${hasMulti ? `<span class="gallery-counter">1 / ${imgList.length}</span>` : ''}
                     </div>
                     ${thumbsHtml}
@@ -1628,12 +1651,12 @@
                   <div class="seasonal-info">
                     <div class="seasonal-meta-row">
                       <span class="seasonal-cat-badge">${catName}</span>
-                      ${item.tag && item.tag.trim() !== '' ? `<span class="seasonal-tag">${item.tag}</span>` : ''}
+                      ${tagText !== '' ? `<span class="seasonal-tag">${tagText}</span>` : ''}
                     </div>
-                    <h3>${item.name || ''}</h3>
+                    <h3>${itemName}</h3>
                     ${occasionHtml}
-                    ${item.price && item.price.trim() !== '' ? `<div class="seasonal-price">${item.price}</div>` : ''}
-                    <p>${item.description || ''}</p>
+                    ${itemPrice !== '' ? `<div class="seasonal-price">${itemPrice}</div>` : ''}
+                    <p>${itemDesc}</p>
                   </div>
                 </div>
               `;
@@ -1646,15 +1669,18 @@
               const counter = gallery.querySelector('.gallery-counter');
               const thumbBtns = Array.from(gallery.querySelectorAll('.gallery-thumb-btn'));
               const mainWrap = gallery.querySelector('.gallery-main-wrap');
+              let switchTimer = null;
 
               function switchTo(newIdx) {
                 const total = imgs.length;
                 const targetIdx = (newIdx + total) % total;
                 gallery.dataset.current = targetIdx;
+                if (switchTimer) clearTimeout(switchTimer);
                 mainImg.style.opacity = '0.35';
-                setTimeout(() => {
+                switchTimer = setTimeout(() => {
                   mainImg.src = imgs[targetIdx];
                   mainImg.style.opacity = '1';
+                  switchTimer = null;
                 }, 110);
                 if (counter) counter.textContent = `${targetIdx + 1} / ${total}`;
                 thumbBtns.forEach((btn, i) => btn.classList.toggle('active', i === targetIdx));
@@ -1683,14 +1709,18 @@
           if (categories.length > 2) {
             tabsEl.style.display = 'flex';
             tabsEl.innerHTML = categories.map(cat => `
-              <button type="button" class="category-tab${cat === currentCategory ? ' active' : ''}" data-cat="${cat}">${cat}</button>
+              <button type="button" role="tab" aria-selected="${cat === currentCategory}" class="category-tab${cat === currentCategory ? ' active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
             `).join('');
 
             tabsEl.querySelectorAll('.category-tab').forEach(tab => {
               tab.addEventListener('click', () => {
                 currentCategory = tab.dataset.cat;
-                tabsEl.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tabsEl.querySelectorAll('.category-tab').forEach(t => {
+                  t.classList.remove('active');
+                  t.setAttribute('aria-selected', 'false');
+                });
                 tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
                 renderProducts(currentCategory);
               });
             });
@@ -1713,7 +1743,7 @@
           }
         }
         const allReviews = Array.isArray(data.reviews) ? data.reviews : [];
-        const visibleReviews = allReviews.filter(item => item && item.visible !== false && item.quote && item.quote.trim() !== '');
+        const visibleReviews = allReviews.filter(item => item && item.visible !== false && asTrimmed(item.quote) !== '');
 
         if (reviewsActive && visibleReviews.length > 0) {
           const reviewsGridEl = document.getElementById('cms-reviews-list');
@@ -1721,9 +1751,9 @@
           else if (visibleReviews.length === 2) { reviewsGridEl.classList.add('count-2'); }
 
           reviewsGridEl.innerHTML = visibleReviews.map(item => {
-            const rawQuote = item.quote.trim().replace(/^「|」$/g, '');
-            const authorText = item.author ? item.author.trim() : '';
-            const tagText = item.tag ? item.tag.trim() : '';
+            const rawQuote = escapeHtml(asTrimmed(item.quote).replace(/^「|」$/g, ''));
+            const authorText = escapeHtml(asTrimmed(item.author));
+            const tagText = escapeHtml(asTrimmed(item.tag));
             return `
               <article class="review-quote-item">
                 <p class="review-quote-text">「${rawQuote}」</p>
@@ -1751,8 +1781,8 @@
           const shouldOpenFirst = visibleFaqs.length === 1;
           faqListEl.innerHTML = visibleFaqs.map((item, idx) => `
             <details class="faq-item"${shouldOpenFirst && idx === 0 ? ' open' : ''}>
-              <summary><span>${item.question}</span><span class="faq-icon">+</span></summary>
-              <div class="faq-answer">${item.answer}</div>
+              <summary><span>${escapeHtml(item.question)}</span><span class="faq-icon">+</span></summary>
+              <div class="faq-answer">${escapeHtml(item.answer)}</div>
             </details>
           `).join('');
           document.getElementById('faq').style.display = 'block';
@@ -1783,17 +1813,27 @@
             const validHighlights = data.store.highlights.filter(h => h && (h.title || h.text));
             if (validHighlights.length > 0) {
               document.getElementById('cms-store-pillars').innerHTML = validHighlights.map(h => `
-                <li><strong>${h.title || ''}</strong><span>${h.text || ''}</span></li>
+                <li><strong>${escapeHtml(h.title || '')}</strong><span>${escapeHtml(h.text || '')}</span></li>
               `).join('');
             }
           }
           if (data.store.hours) document.getElementById('cms-store-hours').textContent = data.store.hours;
-          if (data.store.phone) {
+          if (typeof data.store.phone === 'string' && data.store.phone.trim() !== '') {
             const cleanPhone = data.store.phone.replace(/[^0-9]/g, '');
             const phoneEl = document.getElementById('cms-store-phone');
             phoneEl.textContent = data.store.phone;
             phoneEl.href = 'tel:' + cleanPhone;
             document.getElementById('mobile-phone-link').href = 'tel:' + cleanPhone;
+          }
+          if (Object.prototype.hasOwnProperty.call(data.store, 'fax')) {
+            const faxRow = document.getElementById('cms-store-fax-row');
+            const faxEl = document.getElementById('cms-store-fax');
+            if (typeof data.store.fax === 'string' && data.store.fax.trim() === '') {
+              faxRow.style.display = 'none';
+            } else if (typeof data.store.fax === 'string') {
+              faxEl.textContent = data.store.fax.trim();
+              faxRow.style.display = 'flex';
+            }
           }
           if (data.store.address) {
             document.getElementById('cms-store-address').textContent = data.store.address + '（開啟地圖）';
@@ -1801,7 +1841,7 @@
 
           let storeImgs = [];
           if (Array.isArray(data.store.image)) {
-            storeImgs = data.store.image.filter(Boolean).map(src => src.replace(/^\//, ''));
+            storeImgs = data.store.image.filter(src => typeof src === 'string' && src.trim() !== '').map(src => src.trim().replace(/^\//, ''));
           } else if (typeof data.store.image === 'string' && data.store.image.trim() !== '') {
             storeImgs = [data.store.image.trim().replace(/^\//, '')];
           }
@@ -1834,7 +1874,7 @@
             }
           }
 
-          if (data.store.line_url && data.store.line_url.trim() !== '') {
+          if (typeof data.store.line_url === 'string' && data.store.line_url.trim() !== '') {
             let lineUrl = data.store.line_url.trim();
             if (lineUrl.startsWith('@')) {
               lineUrl = 'https://line.me/R/ti/p/' + encodeURIComponent(lineUrl);
@@ -1843,8 +1883,8 @@
             }
             const lineLink = document.getElementById('cms-line-link');
             lineLink.href = lineUrl;
-            if (data.store.line_label && data.store.line_label.trim() !== '') {
-              lineLink.textContent = data.store.line_label.trim();
+            if (asTrimmed(data.store.line_label) !== '') {
+              lineLink.textContent = asTrimmed(data.store.line_label);
             }
             document.getElementById('cms-line-row').style.display = 'flex';
             const mobileLine = document.getElementById('mobile-line-link');
@@ -1894,16 +1934,16 @@
         }
         if (Array.isArray(data.press_items)) {
           const validPress = data.press_items.filter(item =>
-            item && item.visible !== false && item.label && item.label.trim() !== '' && item.title && item.title.trim() !== ''
+            item && item.visible !== false && asTrimmed(item.label) !== '' && asTrimmed(item.title) !== ''
           );
           const pressListEl = document.getElementById('cms-press-list');
           if (validPress.length > 0) {
             pressListEl.innerHTML = validPress.map(item => {
-              const labelText = item.label.trim();
-              const titleText = item.title.trim();
-              const urlText = item.url ? item.url.trim() : '';
-              const contentHtml = urlText !== ''
-                ? `<a href="${urlText}" target="_blank" rel="noopener">${titleText}<span class="ext-arrow" aria-hidden="true">↗</span></a>`
+              const labelText = escapeHtml(asTrimmed(item.label));
+              const titleText = escapeHtml(asTrimmed(item.title));
+              const safeUrl = safeHttpUrl(item.url);
+              const contentHtml = safeUrl !== ''
+                ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${titleText}<span class="ext-arrow" aria-hidden="true">↗</span></a>`
                 : titleText;
               return `<li><strong>${labelText}</strong><span>${contentHtml}</span></li>`;
             }).join('');
